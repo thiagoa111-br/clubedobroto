@@ -1,0 +1,14 @@
+{
+  "name": "clubedobroto",
+  "version": "1.0.0",
+  "description": "Plataforma Club do Broto",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
