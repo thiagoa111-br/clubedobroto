@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club do Broto | Microverdes, Brotos & Nutrição Plant-Based</title>
+  <style>
+    :root {
+      --verde-escuro: #1b4332;
+      --verde-medio: #2d6a4f;
+      --verde-claro: #52b788;
+      --fundo: #f8faf9;
+      --branco: #ffffff;
+      --texto: #1f2937;
+      --cinza: #6b7280;
+      --esporte: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--verde-escuro);
+      color: var(--branco);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--verde-claro);
+    }
+
+    .btn-carrinho {
+      background-color: var(--verde-claro);
+      color: var(--verde-escuro);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-carrinho:hover {
+      transform: scale(1.05);
+    }
+
+    /* Banner Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+      color: var(--branco);
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.92;
+    }
+
+    /* Filtros */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .filtro-btn {
+      background: var(--branco);
+      border: 2px solid var(--verde-medio);
+      color: var(--verde-medio);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filtro-btn.ativo,
+    .filtro-btn:hover {
+      background: var(--verde-medio);
+      color: var(--branco);
+    }
+
+    .filtro-btn[data-categoria="esporte"] {
+      border-color: var(--esporte);
+      color: var(--esporte);
+    }
+
+    .filtro-btn[data-categoria="esporte"].ativo,
+    .filtro-btn[data-categoria="esporte"]:hover {
+      background: var(--esporte);
+      color: var(--branco);
+    }
+
+    /* Grade de Produtos */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      background-color: #e6f4ea;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: #e6f4ea;
+      color: var(--verde-escuro);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .badge.esporte {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--verde-escuro);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--cinza);
+      margin-bottom: 1.2rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 1rem;
+    }
+
+    .preco {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--verde-medio);
+    }
+
+    .btn-add {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background: var(--verde-medio);
+    }
+
+    /* Carrinho Lateral */
+    .carrinho-modal {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 360px;
+      max-width: 92vw;
+      height: 100vh;
+      background: var(--branco);
+      box-shadow: -4px 0 15px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.3s ease;
+      z-index: 200;
+    }
+
+    .carrinho-modal.aberto {
+      right: 0;
+    }
+
+    .carrinho-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1rem;
+    }
+
+    .fechar-carrinho {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .carrinho-itens {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+
+    .item-carrinho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .item-carrinho button {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .carrinho-total {
+      border-top: 2px solid #e5e7eb;
+      padding-top: 1rem;
+    }
+
+    .btn-finalizar {
+      width: 100%;
+      background: #25d366;
+      color: var(--branco);
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Club do <span>Broto</span></div>
+    <button class="btn-carrinho" onclick="toggleCarrinho()">
+      🛒 Carrinho (<span id="qtd-carrinho">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>Colhido fresco, direto para sua rotina</h1>
+    <p>Microverdes vivos, brotos nutritivos e linha proteica plant-based desenvolvida para alta performance e saúde no dia a dia.</p>
+  </section>
+
+  <div class="filtros">
+    <button class="filtro-btn ativo" data-categoria="todos" onclick="filtrar('todos', this)">Todos</button>
+    <button class="filtro-btn" data-categoria="microverdes" onclick="filtrar('microverdes', this)">Microverdes</button>
+    <button class="filtro-btn" data-categoria="brotos" onclick="filtrar('brotos', this)">Brotos</button>
+    <button class="filtro-btn" data-categoria="pacotes" onclick="filtrar('pacotes', this)">Pacotes</button>
+    <button class="filtro-btn" data-categoria="esporte" onclick="filtrar('esporte', this)">⚡ Linha Esporte</button>
+  </div>
+
+  <main class="container">
+    <div id="lista-produtos" class="grid-produtos">
+      <p>Carregando catálogo fresco...</p>
+    </div>
+  </main>
+
+  <!-- Carrinho Lateral -->
+  <aside id="carrinho" class="carrinho-modal">
+    <div>
+      <div class="carrinho-header">
+        <h2>Seu Pedido</h2>
+        <button class="fechar-carrinho" onclick="toggleCarrinho()">&times;</button>
+      </div>
+      <div id="carrinho-itens" class="carrinho-itens"></div>
+    </div>
+
+    <div class="carrinho-total">
+      <h3>Total: R$ <span id="valor-total">0,00</span></h3>
+      <button class="btn-finalizar" onclick="finalizarWhatsApp()">Finalizar Pedido no WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    let todosProdutos = [];
+    let carrinho = [];
+
+    function tratarErroImagem(img) {
+      img.onerror = null;
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+          <rect width="400" height="200" fill="#e6f4ea"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1b4332">🌱 Club do Broto</text>
+        </svg>`
+      );
+    }
+
+    async function carregarProdutos() {
+      try {
+        const resposta = await fetch('/api/produtos');
+        todosProdutos = await resposta.json();
+        renderizarProdutos(todosProdutos);
+      } catch (erro) {
+        document.getElementById('lista-produtos').innerHTML =
+          '<p>Erro ao carregar os produtos. Verifique se o servidor está rodando.</p>';
+      }
+    }
+
+    function renderizarProdutos(lista) {
+      const container = document.getElementById('lista-produtos');
+      if (!lista.length) {
+        container.innerHTML = '<p>Nenhum produto encontrado nesta categoria.</p>';
+        return;
+      }
+
+      container.innerHTML = lista.map(prod => `
+        <div class="card">
+          <div>
+            <img 
+              src="${prod.imagem_url || '/img/microverdes.jpeg'}" 
+              alt="${prod.nome}" 
+              class="card-img"
+              onerror="tratarErroImagem(this)"
+            />
+            <span class="badge ${prod.categoria === 'esporte' ? 'esporte' : ''}">
+              ${prod.categoria === 'esporte' ? '⚡ Linha Esporte' : prod.categoria}
+            </span>
+            <h3>${prod.nome}</h3>
+            <p>${prod.descricao}</p>
+          </div>
+          <div class="card-footer">
+            <span class="preco">R$ ${Number(prod.preco).toFixed(2).replace('.', ',')}</span>
+            <button class="btn-add" onclick="adicionarCarrinho(${prod.id})">+ Adicionar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('ativo'));
+      botao.classList.add('ativo');
+
+      if (categoria === 'todos') {
+        renderizarProdutos(todosProdutos);
+      } else {
+        const filtrados = todosProdutos.filter(p => p.categoria === categoria);
+        renderizarProdutos(filtrados);
+      }
+    }
+
+    function adicionarCarrinho(id) {
+      const produto = todosProdutos.find(p => p.id === id);
+      const existente = carrinho.find(item => item.id === id);
+
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        carrinho.push({ ...produto, quantidade: 1 });
+      }
+      atualizarCarrinho();
+    }
+
+    function removerCarrinho(id) {
+      carrinho = carrinho.filter(item => item.id !== id);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const container = document.getElementById('carrinho-itens');
+      const qtdTotal = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+      const valorTotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) * item.quantidade), 0);
+
+      document.getElementById('qtd-carrinho').innerText = qtdTotal;
+      document.getElementById('valor-total').innerText = valorTotal.toFixed(2).replace('.', ',');
+
+      if (!carrinho.length) {
+        container.innerHTML = '<p style="color:#6b7280; margin-top:1rem;">Seu carrinho está vazio.</p>';
+        return;
+      }
+
+      container.innerHTML = carrinho.map(item => `
+        <div class="item-carrinho">
+          <div>
+            <strong>${item.nome}</strong><br>
+            <small>${item.quantidade}x R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</small>
+          </div>
+          <button onclick="removerCarrinho(${item.id})">X</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCarrinho() {
+      document.getElementById('carrinho').classList.toggle('aberto');
+    }
+
+    function finalizarWhatsApp() {
+      if (!carrinho.length) {
+        alert('Adicione pelo menos um produto ao carrinho!');
+        return;
+      }
+
+      const telefoneEmpresa = '5500000000000'; // Troque pelo seu número com 55 + DDD (ex: 5511999999999)
+      let mensagem = 'Olá, *Club do Broto*! Gostaria de fazer o seguinte pedido:\n\n';
+
+      carrinho.forEach(item => {
+        mensagem += `• ${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}\n`;
+      });
+
+      const total = document.getElementById('valor-total').innerText;
+      mensagem += `\n*Total: R$ ${total}*`;
+
+      const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    }
+
+    carregarProdutos();
+    atualizarCarrinho();
+  </script>
+</body>
+</html>
