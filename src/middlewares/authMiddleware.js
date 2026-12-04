@@ -1,0 +1,25 @@
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = process.env.JWT_SECRET || 'club_do_broto_chave_secreta_2026';
+
+module.exports = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader) {
+    return res.status(401).json({ erro: 'Faça login para reservar seu pedido.' });
+  }
+
+  const partes = authHeader.split(' ');
+  if (partes.length !== 2 || partes[0] !== 'Bearer') {
+    return res.status(401).json({ erro: 'Token de acesso inválido.' });
+  }
+
+  try {
+    const decodificado = jwt.verify(partes[1], JWT_SECRET);
+    req.clienteId = decodificado.id;
+    req.clienteNome = decodificado.nome;
+    next();
+  } catch (erro) {
+    return res.status(401).json({ erro: 'Sua sessão expirou. Entre novamente.' });
+  }
+};

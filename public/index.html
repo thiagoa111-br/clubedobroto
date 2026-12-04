@@ -37,6 +37,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -51,6 +53,46 @@
 
     .logo span {
       color: var(--verde-claro);
+    }
+
+    .header-acoes {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--branco);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-participar {
+      background: var(--branco);
+      color: var(--verde-escuro);
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-participar:hover {
+      background: #e6f4ea;
+      transform: scale(1.03);
     }
 
     .btn-carrinho {
@@ -83,9 +125,27 @@
 
     .hero p {
       max-width: 650px;
-      margin: 0 auto;
+      margin: 0 auto 1.5rem;
       font-size: 1.1rem;
       opacity: 0.92;
+    }
+
+    .btn-hero-participar {
+      background-color: var(--verde-claro);
+      color: var(--verde-escuro);
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-hero-participar:hover {
+      background-color: #74c69d;
+      transform: translateY(-2px);
     }
 
     /* Filtros */
@@ -225,7 +285,7 @@
       position: fixed;
       top: 0;
       right: -100%;
-      width: 360px;
+      width: 370px;
       max-width: 92vw;
       height: 100vh;
       background: var(--branco);
@@ -286,6 +346,15 @@
       padding-top: 1rem;
     }
 
+    .aviso-login-carrinho {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.85rem;
+      padding: 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.7rem;
+    }
+
     .btn-finalizar {
       width: 100%;
       background: #25d366;
@@ -296,7 +365,119 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    /* Modais (Login/Cadastro e Minhas Reservas) */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 300;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .overlay.ativo {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--branco);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .tabs-auth {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tab-auth {
+      flex: 1;
+      padding: 0.6rem;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-auth.ativo {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      border-color: var(--verde-escuro);
+    }
+
+    .campo {
+      margin-bottom: 0.9rem;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--verde-escuro);
+      color: var(--branco);
+      border: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+
+    .erro-msg {
+      color: #dc2626;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pedido-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin-bottom: 0.8rem;
+      background: #f9fafb;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 12px;
     }
   </style>
 </head>
@@ -304,14 +485,15 @@
 
   <header>
     <div class="logo">Club do <span>Broto</span></div>
-    <button class="btn-carrinho" onclick="toggleCarrinho()">
-      🛒 Carrinho (<span id="qtd-carrinho">0</span>)
-    </button>
+    <div class="header-acoes" id="area-usuario"></div>
   </header>
 
   <section class="hero">
     <h1>Colhido fresco, direto para sua rotina</h1>
     <p>Microverdes vivos, brotos nutritivos e linha proteica plant-based desenvolvida para alta performance e saúde no dia a dia.</p>
+    <button id="btn-hero-cta" class="btn-hero-participar" onclick="abrirAuth('cadastro')">
+      🌱 Venha participar do Club do Broto
+    </button>
   </section>
 
   <div class="filtros">
@@ -332,21 +514,229 @@
   <aside id="carrinho" class="carrinho-modal">
     <div>
       <div class="carrinho-header">
-        <h2>Seu Pedido</h2>
+        <h2>Sua Reserva</h2>
         <button class="fechar-carrinho" onclick="toggleCarrinho()">&times;</button>
       </div>
       <div id="carrinho-itens" class="carrinho-itens"></div>
     </div>
 
     <div class="carrinho-total">
+      <div id="aviso-login" class="aviso-login-carrinho"></div>
       <h3>Total: R$ <span id="valor-total">0,00</span></h3>
-      <button class="btn-finalizar" onclick="finalizarWhatsApp()">Finalizar Pedido no WhatsApp</button>
+      <button class="btn-finalizar" onclick="reservarEFinalizar()">Reservar Pedido & WhatsApp</button>
     </div>
   </aside>
+
+  <!-- Modal Login / Cadastro -->
+  <div id="modal-auth" class="overlay">
+    <div class="modal-box">
+      <div class="modal-topo">
+        <h3 id="titulo-auth">Entrar na Conta</h3>
+        <button class="fechar-carrinho" onclick="fecharModal('modal-auth')">&times;</button>
+      </div>
+
+      <div class="tabs-auth">
+        <button id="tab-login" class="tab-auth ativo" onclick="alternarModoAuth('login')">Entrar</button>
+        <button id="tab-cadastro" class="tab-auth" onclick="alternarModoAuth('cadastro')">Venha participar do Club do Broto</button>
+      </div>
+
+      <p id="auth-erro" class="erro-msg"></p>
+
+      <form id="form-auth" onsubmit="enviarAuth(event)">
+        <div id="campos-cadastro" style="display: none;">
+          <div class="campo">
+            <label>Nome completo</label>
+            <input type="text" id="auth-nome" placeholder="Ex: Maria Silva" />
+          </div>
+          <div class="campo">
+            <label>WhatsApp (com DDD)</label>
+            <input type="text" id="auth-whatsapp" placeholder="Ex: 11999999999" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>E-mail</label>
+          <input type="email" id="auth-email" required placeholder="seu@email.com" />
+        </div>
+
+        <div class="campo">
+          <label>Senha</label>
+          <input type="password" id="auth-senha" required minlength="4" placeholder="Sua senha" />
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-auth-submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Minhas Reservas -->
+  <div id="modal-pedidos" class="overlay">
+    <div class="modal-box">
+      <div class="modal-topo">
+        <h3>Minhas Compras Reservadas</h3>
+        <button class="fechar-carrinho" onclick="fecharModal('modal-pedidos')">&times;</button>
+      </div>
+      <div id="lista-meus-pedidos">
+        <p>Carregando suas reservas...</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     let todosProdutos = [];
     let carrinho = [];
+    let modoAuth = 'login';
+
+    function getCliente() {
+      const dados = localStorage.getItem('cdb_cliente');
+      return dados ? JSON.parse(dados) : null;
+    }
+
+    function getToken() {
+      return localStorage.getItem('cdb_token');
+    }
+
+    function atualizarInterfaceUsuario() {
+      const cliente = getCliente();
+      const area = document.getElementById('area-usuario');
+      const aviso = document.getElementById('aviso-login');
+      const heroCta = document.getElementById('btn-hero-cta');
+      const qtd = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+
+      if (cliente) {
+        area.innerHTML = `
+          <span style="font-size:0.9rem;">Olá, <strong>${cliente.nome.split(' ')[0]}</strong></span>
+          <button class="btn-header" onclick="abrirMeusPedidos()">📦 Minhas Reservas</button>
+          <button class="btn-header" onclick="sair()">Sair</button>
+          <button class="btn-carrinho" onclick="toggleCarrinho()">
+            🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
+          </button>
+        `;
+        if (heroCta) heroCta.style.display = 'none';
+        aviso.style.background = '#dcfce7';
+        aviso.style.color = '#166534';
+        aviso.innerHTML = `Reservando como <strong>${cliente.nome}</strong>`;
+      } else {
+        area.innerHTML = `
+          <button class="btn-header" onclick="abrirAuth('login')">Entrar</button>
+          <button class="btn-participar" onclick="abrirAuth('cadastro')">Venha participar do Club do Broto</button>
+          <button class="btn-carrinho" onclick="toggleCarrinho()">
+            🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
+          </button>
+        `;
+        if (heroCta) heroCta.style.display = 'inline-block';
+        aviso.style.background = '#fef3c7';
+        aviso.style.color = '#92400e';
+        aviso.innerHTML = 'Entre ou clique em "Venha participar do Club do Broto" para vincular sua reserva.';
+      }
+    }
+
+    function abrirAuth(modo) {
+      alternarModoAuth(modo);
+      document.getElementById('auth-erro').innerText = '';
+      document.getElementById('modal-auth').classList.add('ativo');
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('ativo');
+    }
+
+    function alternarModoAuth(modo) {
+      modoAuth = modo;
+      document.getElementById('tab-login').classList.toggle('ativo', modo === 'login');
+      document.getElementById('tab-cadastro').classList.toggle('ativo', modo === 'cadastro');
+      document.getElementById('campos-cadastro').style.display = modo === 'cadastro' ? 'block' : 'none';
+      document.getElementById('titulo-auth').innerText = modo === 'login' ? 'Entrar na Conta' : 'Venha participar do Club do Broto';
+      document.getElementById('btn-auth-submit').innerText = modo === 'login' ? 'Entrar' : 'Concluir Inscrição e Continuar';
+      document.getElementById('auth-nome').required = modo === 'cadastro';
+      document.getElementById('auth-whatsapp').required = modo === 'cadastro';
+    }
+
+    async function enviarAuth(e) {
+      e.preventDefault();
+      const erroEl = document.getElementById('auth-erro');
+      erroEl.innerText = '';
+
+      const email = document.getElementById('auth-email').value;
+      const senha = document.getElementById('auth-senha').value;
+      const payload = { email, senha };
+
+      if (modoAuth === 'cadastro') {
+        payload.nome = document.getElementById('auth-nome').value;
+        payload.whatsapp = document.getElementById('auth-whatsapp').value;
+      }
+
+      const url = modoAuth === 'login' ? '/api/clientes/login' : '/api/clientes/cadastro';
+
+      try {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          erroEl.innerText = dados.erro || 'Não foi possível autenticar.';
+          return;
+        }
+
+        localStorage.setItem('cdb_token', dados.token);
+        localStorage.setItem('cdb_cliente', JSON.stringify(dados.cliente));
+        fecharModal('modal-auth');
+        atualizarInterfaceUsuario();
+      } catch (erro) {
+        erroEl.innerText = 'Erro de conexão com o servidor.';
+      }
+    }
+
+    function sair() {
+      localStorage.removeItem('cdb_token');
+      localStorage.removeItem('cdb_cliente');
+      atualizarInterfaceUsuario();
+    }
+
+    async function abrirMeusPedidos() {
+      const container = document.getElementById('lista-meus-pedidos');
+      container.innerHTML = '<p>Carregando suas reservas...</p>';
+      document.getElementById('modal-pedidos').classList.add('ativo');
+
+      try {
+        const resp = await fetch('/api/pedidos/meus', {
+          headers: { Authorization: `Bearer ${getToken()}` },
+        });
+        const pedidos = await resp.json();
+
+        if (!resp.ok) {
+          container.innerHTML = `<p class="erro-msg">${pedidos.erro}</p>`;
+          return;
+        }
+
+        if (!pedidos.length) {
+          container.innerHTML = '<p style="color:#6b7280;">Você ainda não possui compras reservadas.</p>';
+          return;
+        }
+
+        container.innerHTML = pedidos.map(p => {
+          const itens = typeof p.itens === 'string' ? JSON.parse(p.itens) : p.itens;
+          const resumo = itens.map(i => `${i.quantidade}x ${i.nome}`).join(', ');
+          const data = new Date(p.criado_em).toLocaleDateString('pt-BR');
+
+          return `
+            <div class="pedido-card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                <strong>Reserva #${p.id}</strong>
+                <span class="status-tag">${p.status}</span>
+              </div>
+              <p style="font-size:0.9rem; margin-bottom:0.4rem;">${resumo}</p>
+              <small style="color:#6b7280;">Data: ${data} • Total: <strong>R$ ${Number(p.valor_total).toFixed(2).replace('.', ',')}</strong></small>
+            </div>
+          `;
+        }).join('');
+      } catch (erro) {
+        container.innerHTML = '<p class="erro-msg">Erro ao carregar reservas.</p>';
+      }
+    }
 
     function tratarErroImagem(img) {
       img.onerror = null;
@@ -433,7 +823,8 @@
       const qtdTotal = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
       const valorTotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) * item.quantidade), 0);
 
-      document.getElementById('qtd-carrinho').innerText = qtdTotal;
+      const qtdEl = document.getElementById('qtd-carrinho');
+      if (qtdEl) qtdEl.innerText = qtdTotal;
       document.getElementById('valor-total').innerText = valorTotal.toFixed(2).replace('.', ',');
 
       if (!carrinho.length) {
@@ -456,26 +847,65 @@
       document.getElementById('carrinho').classList.toggle('aberto');
     }
 
-    function finalizarWhatsApp() {
+    async function reservarEFinalizar() {
       if (!carrinho.length) {
         alert('Adicione pelo menos um produto ao carrinho!');
         return;
       }
 
-      const telefoneEmpresa = '5500000000000'; // Troque pelo seu número com 55 + DDD (ex: 5511999999999)
-      let mensagem = 'Olá, *Club do Broto*! Gostaria de fazer o seguinte pedido:\n\n';
+      const token = getToken();
+      const cliente = getCliente();
 
-      carrinho.forEach(item => {
-        mensagem += `• ${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}\n`;
-      });
+      if (!token || !cliente) {
+        abrirAuth('cadastro');
+        return;
+      }
 
-      const total = document.getElementById('valor-total').innerText;
-      mensagem += `\n*Total: R$ ${total}*`;
+      const valorTotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) * item.quantidade), 0);
 
-      const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
-      window.open(url, '_blank');
+      try {
+        const resp = await fetch('/api/pedidos', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            itens: carrinho,
+            valor_total: valorTotal.toFixed(2),
+          }),
+        });
+
+        const pedidoCriado = await resp.json();
+
+        if (!resp.ok) {
+          alert(pedidoCriado.erro || 'Erro ao reservar pedido.');
+          if (resp.status === 401) sair();
+          return;
+        }
+
+        const telefoneEmpresa = '5500000000000'; // Troque pelo seu número com 55 + DDD
+        let mensagem = `Olá, *Club do Broto*! Fiz a *Reserva #${pedidoCriado.id}* pelo site:\n\n`;
+        mensagem += `*Cliente:* ${cliente.nome}\n\n`;
+
+        carrinho.forEach(item => {
+          mensagem += `• ${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}\n`;
+        });
+
+        mensagem += `\n*Total Reservado: R$ ${valorTotal.toFixed(2).replace('.', ',')}*`;
+
+        carrinho = [];
+        atualizarCarrinho();
+        toggleCarrinho();
+
+        const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, '_blank');
+      } catch (erro) {
+        alert('Erro de conexão ao salvar sua reserva.');
+      }
     }
 
+    atualizarInterfaceUsuario();
     carregarProdutos();
     atualizarCarrinho();
   </script>
