@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS clientes (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(150) NOT NULL,
+  email VARCHAR(180) NOT NULL UNIQUE,
+  whatsapp VARCHAR(30) NOT NULL,
+  senha_hash TEXT NOT NULL,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS produtos (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(150) NOT NULL,
+  descricao TEXT,
+  categoria VARCHAR(50),
+  preco NUMERIC(10, 2) NOT NULL,
+  imagem_url TEXT,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS pedidos (
+  id SERIAL PRIMARY KEY,
+  cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  itens JSONB NOT NULL,
+  valor_total NUMERIC(10, 2) NOT NULL,
+  status VARCHAR(50) NOT NULL DEFAULT 'Reservado',
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

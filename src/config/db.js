@@ -1,16 +1,18 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-const connectionString = process.env.DATABASE_URL
-  ? process.env.DATABASE_URL.split('?')[0]
-  : '';
+const connectionString = process.env.DATABASE_URL;
 
-const pool = new Pool({
-  connectionString,
-  ssl: {
-    rejectUnauthorized: false,
-  },
-});
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required');
+}
+
+const ssl = connectionString.includes('localhost')
+  || connectionString.includes('127.0.0.1')
+  ? false
+  : { rejectUnauthorized: false };
+
+const pool = new Pool({ connectionString, ssl });
 
 module.exports = {
   query: (text, params) => pool.query(text, params),
