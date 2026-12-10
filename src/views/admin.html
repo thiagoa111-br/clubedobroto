@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administração de produtos | Club do Broto</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1f2937;
+      background: #f8faf9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 5%;
+      color: #fff;
+      background: #1b4332;
+    }
+
+    header h1 { margin: 0; font-size: 1.35rem; }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      color: #fff;
+      background: #2d6a4f;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1b4332; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-voltar { color: #1b4332; background: #fff; }
+    .btn-voltar:hover { background: #e6f4ea; }
+    .btn-excluir { background: #b42318; }
+    .btn-excluir:hover { background: #912018; }
+    .btn-secundario { color: #1b4332; background: #e6f4ea; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+      gap: 1.25rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .painel {
+      min-width: 0;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .painel h2 { margin: 0 0 1rem; color: #1b4332; font-size: 1.15rem; }
+
+    .campo { margin-bottom: 0.9rem; }
+    .campo label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+
+    .campo input, .campo select, .campo textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+    }
+
+    .campo textarea { min-height: 100px; resize: vertical; }
+    .acoes-formulario { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    #imagem-preview {
+      display: block;
+      width: 100%;
+      max-height: 190px;
+      margin-top: 0.65rem;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #f1f5f9;
+    }
+
+    #mensagem {
+      min-height: 1.4rem;
+      margin: 0 0 1rem;
+      font-weight: 600;
+    }
+
+    #mensagem.erro { color: #b42318; }
+    #mensagem.sucesso { color: #166534; }
+
+    .barra-listagem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .barra-listagem h2 { margin: 0; }
+    .barra-listagem input {
+      width: min(100%, 320px);
+      padding: 0.6rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+    }
+
+    .tabela-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 0.7rem 0.55rem; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+    th { color: #475569; font-size: 0.85rem; }
+
+    .produto-imagem {
+      width: 62px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #e6f4ea;
+    }
+
+    .acoes-produto { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .acoes-produto button { padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+    .vazio { padding: 1rem 0; color: #6b7280; }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      header { align-items: flex-start; flex-direction: column; }
+      main { padding: 0.8rem; }
+      .painel { padding: 1rem; }
+      .barra-listagem { align-items: stretch; flex-direction: column; }
+      .barra-listagem input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Club do Broto · Administração de produtos</h1>
+    <button class="btn-voltar" type="button" onclick="sairDoPainel()">Voltar para a loja</button>
+  </header>
+
+  <main>
+    <section class="painel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Cadastrar produto</h2>
+      <p id="mensagem" role="status" aria-live="polite"></p>
+      <form id="form-produto">
+        <div class="campo">
+          <label for="nome">Nome *</label>
+          <input id="nome" name="nome" type="text" maxlength="150" required />
+        </div>
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" name="descricao" maxlength="5000"></textarea>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoria *</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">Selecione</option>
+            <option value="microverdes">Microverdes</option>
+            <option value="brotos">Brotos</option>
+            <option value="pacotes">Pacotes</option>
+            <option value="esporte">Linha Esporte</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="preco">Preço (R$) *</label>
+          <input id="preco" name="preco" type="number" min="0" max="99999999.99" step="0.01" required />
+        </div>
+        <div class="campo">
+          <label for="imagem-url">Imagem</label>
+          <select id="imagem-url" name="imagem_url">
+            <option value="">Sem imagem</option>
+          </select>
+          <img id="imagem-preview" alt="Prévia da imagem selecionada" hidden />
+        </div>
+        <div class="acoes-formulario">
+          <button id="btn-salvar" type="submit">Cadastrar produto</button>
+          <button id="btn-cancelar" class="btn-secundario" type="button" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-listagem">
+      <div class="barra-listagem">
+        <h2 id="titulo-listagem">Produtos cadastrados</h2>
+        <input id="busca" type="search" placeholder="Buscar por nome ou categoria" aria-label="Buscar produtos" />
+      </div>
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Imagem</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-produtos">
+            <tr><td class="vazio" colspan="5">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('cdb_token');
+    const form = document.getElementById('form-produto');
+    const lista = document.getElementById('lista-produtos');
+    const campoImagem = document.getElementById('imagem-url');
+    const preview = document.getElementById('imagem-preview');
+    let produtos = [];
+    let idEmEdicao = null;
+
+    function mostrarMensagem(texto, tipo) {
+      const mensagem = document.getElementById('mensagem');
+      mensagem.textContent = texto;
+      mensagem.className = tipo || '';
+    }
+
+    function escaparHtml(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[caractere]);
+    }
+
+    async function requisicaoAdmin(url, opcoes) {
+      const resposta = await fetch(url, {
+        ...opcoes,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          ...(opcoes && opcoes.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(opcoes ? opcoes.headers : {})
+        }
+      });
+
+      if (resposta.status === 204) return null;
+      const dados = await resposta.json();
+      if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível concluir a operação.');
+      return dados;
+    }
+
+    function atualizarPreview() {
+      const imagem = campoImagem.value;
+      preview.hidden = !imagem;
+      if (imagem) preview.src = imagem;
+      else preview.removeAttribute('src');
+    }
+
+    function formatarPreco(valor) {
+      return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function normalizarUrlImagem(url) {
+      if (!url || !url.startsWith('/img/')) return url || '';
+      try {
+        return `/img/${encodeURIComponent(decodeURIComponent(url.slice('/img/'.length)))}`;
+      } catch (erro) {
+        return url;
+      }
+    }
+
+    function renderizarProdutos() {
+      const termo = document.getElementById('busca').value.trim().toLocaleLowerCase('pt-BR');
+      const filtrados = produtos.filter(produto =>
+        `${produto.nome} ${produto.categoria}`.toLocaleLowerCase('pt-BR').includes(termo)
+      );
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = '<tr><td class="vazio" colspan="5">Nenhum produto encontrado.</td></tr>';
+        return;
+      }
+
+      lista.innerHTML = filtrados.map(produto => `
+        <tr>
+          <td>${produto.imagem_url
+            ? `<img class="produto-imagem" src="${escaparHtml(produto.imagem_url)}" alt="${escaparHtml(`Foto de ${produto.nome}`)}">`
+            : '<span>Sem imagem</span>'}</td>
+          <td>${escaparHtml(produto.nome)}</td>
+          <td>${escaparHtml(produto.categoria)}</td>
+          <td>${escaparHtml(formatarPreco(produto.preco))}</td>
+          <td>
+            <div class="acoes-produto">
+              <button type="button" data-acao="editar" data-id="${Number(produto.id)}">Editar</button>
+              <button class="btn-excluir" type="button" data-acao="excluir" data-id="${Number(produto.id)}">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function carregarDados() {
+      if (!token) {
+        mostrarMensagem('Sua sessão não foi encontrada. Entre novamente pela loja.', 'erro');
+        return;
+      }
+
+      try {
+        const [produtosCarregados, imagens] = await Promise.all([
+          requisicaoAdmin('/api/admin/produtos'),
+          requisicaoAdmin('/api/admin/imagens')
+        ]);
+        produtos = produtosCarregados;
+        const imagemAtual = campoImagem.value;
+        campoImagem.innerHTML = '<option value="">Sem imagem</option>' + imagens.map(imagem =>
+          `<option value="${escaparHtml(imagem.url)}">${escaparHtml(imagem.nome)}</option>`
+        ).join('');
+        campoImagem.value = imagemAtual;
+        atualizarPreview();
+        renderizarProdutos();
+      } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+        lista.innerHTML = '<tr><td class="vazio" colspan="5">Não foi possível carregar os produtos.</td></tr>';
+      }
+    }
+
+    function limparFormulario() {
+      form.reset();
+      idEmEdicao = null;
+      document.getElementById('titulo-formulario').textContent = 'Cadastrar produto';
+      document.getElementById('btn-salvar').textContent = 'Cadastrar produto';
+      document.getElementById('btn-cancelar').hidden = true;
+      atualizarPreview();
+    }
+
+    function editarProduto(id) {
+      const produto = produtos.find(item => Number(item.id) === id);
+      if (!produto) return;
+
+      idEmEdicao = id;
+      document.getElementById('nome').value = produto.nome || '';
+      document.getElementById('descricao').value = produto.descricao || '';
+      document.getElementById('categoria').value = produto.categoria || '';
+      document.getElementById('preco').value = Number(produto.preco);
+      campoImagem.value = normalizarUrlImagem(produto.imagem_url);
+      atualizarPreview();
+      document.getElementById('titulo-formulario').textContent = 'Editar produto';
+      document.getElementById('btn-salvar').textContent = 'Salvar alterações';
+      document.getElementById('btn-cancelar').hidden = false;
+      mostrarMensagem('', '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function excluirProduto(id) {
+      const produto = produtos.find(item => Number(item.id) === id);
+      if (!produto || !window.confirm(`Excluir o produto "${produto.nome}"? Esta ação não pode ser desfeita.`)) return;
+
+      try {
+        await requisicaoAdmin(`/api/admin/produtos/${id}`, { method: 'DELETE' });
+        mostrarMensagem('Produto excluído.', 'sucesso');
+        if (idEmEdicao === id) limparFormulario();
+        await carregarDados();
+      } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+      }
+    }
+
+    form.addEventListener('submit', async evento => {
+      evento.preventDefault();
+      mostrarMensagem('', '');
+      const dados = {
+        nome: document.getElementById('nome').value.trim(),
+        descricao: document.getElementById('descricao').value.trim(),
+        categoria: document.getElementById('categoria').value,
+        preco: Number(document.getElementById('preco').value),
+        imagem_url: campoImagem.value
+      };
+
+      const submit = document.getElementById('btn-salvar');
+      submit.disabled = true;
+      try {
+        await requisicaoAdmin(
+          idEmEdicao ? `/api/admin/produtos/${idEmEdicao}` : '/api/admin/produtos',
+          { method: idEmEdicao ? 'PUT' : 'POST', body: JSON.stringify(dados) }
+        );
+        mostrarMensagem(idEmEdicao ? 'Alterações salvas.' : 'Produto cadastrado.', 'sucesso');
+        limparFormulario();
+        await carregarDados();
+      } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    lista.addEventListener('click', evento => {
+      const botao = evento.target.closest('button[data-acao]');
+      if (!botao) return;
+      const id = Number(botao.dataset.id);
+      if (botao.dataset.acao === 'editar') editarProduto(id);
+      if (botao.dataset.acao === 'excluir') excluirProduto(id);
+    });
+
+    document.getElementById('busca').addEventListener('input', renderizarProdutos);
+    campoImagem.addEventListener('change', atualizarPreview);
+    document.getElementById('btn-cancelar').addEventListener('click', limparFormulario);
+
+    async function sairDoPainel() {
+      try {
+        await requisicaoAdmin('/api/admin/sessao', { method: 'DELETE' });
+      } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+        return;
+      }
+      window.location.href = '/';
+    }
+
+    carregarDados();
+  </script>
+</body>
+</html>

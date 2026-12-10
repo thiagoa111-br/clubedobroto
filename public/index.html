@@ -46,13 +46,13 @@
     }
 
     .logo {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .logo span {
-      color: var(--verde-claro);
+      display: block;
+      width: 72px;
+      height: 72px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      border-radius: 50%;
+      background-color: var(--branco);
     }
 
     .header-acoes {
@@ -112,10 +112,46 @@
 
     /* Banner Hero */
     .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
       color: var(--branco);
       text-align: center;
       padding: 3.5rem 1.5rem;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .hero-slide.ativo {
+      opacity: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(17, 47, 34, 0.82), rgba(27, 67, 50, 0.62));
+    }
+
+    .hero > :not(.hero-slides) {
+      position: relative;
+      z-index: 2;
     }
 
     .hero h1 {
@@ -479,16 +515,27 @@
       padding: 0.2rem 0.55rem;
       border-radius: 12px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">Club do <span>Broto</span></div>
+    <img class="logo" src="/img/logo%20club%20do%20broto.jpeg" alt="Club do Broto" />
     <div class="header-acoes" id="area-usuario"></div>
   </header>
 
   <section class="hero">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide ativo" src="/img/brotos%20de%20girassol%20imagem%20section%20hero.jpg" alt="" />
+      <img class="hero-slide" src="/img/Power%20Bow.jpg" alt="" />
+      <img class="hero-slide" src="/img/microverdes.jpeg" alt="" />
+    </div>
     <h1>Colhido fresco, direto para sua rotina</h1>
     <p>Microverdes vivos, brotos nutritivos e linha proteica plant-based desenvolvida para alta performance e saúde no dia a dia.</p>
     <button id="btn-hero-cta" class="btn-hero-participar" onclick="abrirAuth('cadastro')">
@@ -586,6 +633,78 @@
     let todosProdutos = [];
     let carrinho = [];
     let modoAuth = 'login';
+    let tokenAdminVerificado = null;
+    let administradorAtual = false;
+    let verificandoAcessoAdmin = false;
+
+    const imagensPorProduto = [
+      { termos: ['combo atleta', 'atleta plant based'], arquivo: '/img/Combo Atleta Plant-Based.jfif' },
+      { termos: ['mix de brotos power esporte'], arquivo: '/img/Mix de Brotos Power Esporte.jfif' },
+      { termos: ['pacote assinatura chef', 'assinatura chef'], arquivo: '/img/Pacote Assinatura Chef Semanal.jfif' },
+      { termos: ['power bow'], arquivo: '/img/Power Bow.jpg' },
+      { termos: ['almondega', 'almôndega'], arquivo: '/img/almondegas veganas.jpeg' },
+      { termos: ['tapioca'], arquivo: '/img/tapioca.jpg' },
+      { termos: ['hamburguer', 'hambúrguer', 'burguer', 'burger'], arquivo: '/img/burguer.png' },
+      { termos: ['repolho'], arquivo: '/img/repolho.jpeg' },
+      { termos: ['girassol'], arquivo: '/img/girassol.png' },
+      { termos: ['microverde'], arquivo: '/img/microverdes.jpeg' },
+      { termos: ['bow'], arquivo: '/img/bow.jpeg' }
+    ];
+
+    function normalizarTexto(texto) {
+      return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function obterImagemProduto(produto) {
+      const textoProduto = normalizarTexto(`${produto.nome || ''} ${produto.descricao || ''}`);
+      if (textoProduto.includes('almondegas veganas proteicas')) {
+        return '/img/almondegas veganas.jpeg';
+      }
+
+      if (produto.imagem_url) return produto.imagem_url;
+
+      const imagemEncontrada = imagensPorProduto.find(({ termos }) =>
+        termos.some(termo => textoProduto.includes(normalizarTexto(termo)))
+      );
+
+      if (imagemEncontrada) return imagemEncontrada.arquivo;
+      if (produto.categoria === 'esporte') return '/img/Mix de Brotos Power Esporte.jfif';
+      if (produto.categoria === 'pacotes') return '/img/Pacote Assinatura Chef Semanal.jfif';
+      if (produto.categoria === 'brotos') return '/img/brotos de girassol imagem section hero.jpg';
+      return '/img/microverdes.jpeg';
+    }
+
+    function iniciarCarrosselHero() {
+      const slides = Array.from(document.querySelectorAll('.hero-slide'));
+      if (slides.length < 2) return;
+
+      const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let indiceAtual = 0;
+      let temporizador;
+
+      function parar() {
+        window.clearInterval(temporizador);
+        temporizador = null;
+      }
+
+      function iniciar() {
+        parar();
+        if (movimentoReduzido.matches || document.hidden) return;
+
+        temporizador = window.setInterval(() => {
+          slides[indiceAtual].classList.remove('ativo');
+          indiceAtual = (indiceAtual + 1) % slides.length;
+          slides[indiceAtual].classList.add('ativo');
+        }, 6000);
+      }
+
+      document.addEventListener('visibilitychange', iniciar);
+      movimentoReduzido.addEventListener('change', iniciar);
+      iniciar();
+    }
 
     function getCliente() {
       const dados = localStorage.getItem('cdb_cliente');
@@ -594,6 +713,82 @@
 
     function getToken() {
       return localStorage.getItem('cdb_token');
+    }
+
+    function escaparHtml(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[caractere]);
+    }
+
+    function inserirBotaoAdmin() {
+      const area = document.getElementById('area-usuario');
+      if (!area || area.querySelector('.btn-admin')) return;
+
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn-header btn-admin';
+      botao.textContent = '⚙ Produtos';
+      botao.addEventListener('click', acessarAdmin);
+      area.insertBefore(botao, area.querySelector('.btn-carrinho'));
+    }
+
+    async function verificarAcessoAdmin() {
+      const token = getToken();
+      if (!token) {
+        tokenAdminVerificado = null;
+        administradorAtual = false;
+        return;
+      }
+
+      if (token === tokenAdminVerificado) {
+        if (administradorAtual) inserirBotaoAdmin();
+        return;
+      }
+      if (verificandoAcessoAdmin) return;
+
+      verificandoAcessoAdmin = true;
+      try {
+        const resposta = await fetch('/api/admin/acesso', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (token !== getToken()) return;
+        tokenAdminVerificado = token;
+        administradorAtual = resposta.ok;
+        if (administradorAtual) {
+          inserirBotaoAdmin();
+        } else if (resposta.status !== 403) {
+          console.error('Não foi possível verificar o acesso administrativo:', resposta.status);
+        }
+      } catch (erro) {
+        console.error('Erro ao verificar o acesso administrativo:', erro);
+      } finally {
+        verificandoAcessoAdmin = false;
+        if (token !== getToken()) verificarAcessoAdmin();
+      }
+    }
+
+    async function acessarAdmin() {
+      try {
+        const resposta = await fetch('/api/admin/sessao', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${getToken()}` }
+        });
+        if (!resposta.ok) {
+          const dados = await resposta.json();
+          alert(dados.erro || 'Não foi possível abrir a administração.');
+          return;
+        }
+        window.location.href = '/admin';
+      } catch (erro) {
+        console.error('Erro ao abrir a administração:', erro);
+        alert('Erro de conexão ao abrir a administração.');
+      }
     }
 
     function atualizarInterfaceUsuario() {
@@ -612,6 +807,7 @@
             🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
           </button>
         `;
+        verificarAcessoAdmin();
         if (heroCta) heroCta.style.display = 'none';
         aviso.style.background = '#dcfce7';
         aviso.style.color = '#166534';
@@ -690,9 +886,24 @@
       }
     }
 
-    function sair() {
+    async function sair() {
+      const token = getToken();
+      if (token && administradorAtual) {
+        try {
+          const resposta = await fetch('/api/admin/sessao', {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+        } catch (erro) {
+          console.error('Não foi possível encerrar a sessão administrativa:', erro);
+        }
+      }
+
       localStorage.removeItem('cdb_token');
       localStorage.removeItem('cdb_cliente');
+      tokenAdminVerificado = null;
+      administradorAtual = false;
       atualizarInterfaceUsuario();
     }
 
@@ -719,14 +930,14 @@
 
         container.innerHTML = pedidos.map(p => {
           const itens = typeof p.itens === 'string' ? JSON.parse(p.itens) : p.itens;
-          const resumo = itens.map(i => `${i.quantidade}x ${i.nome}`).join(', ');
+          const resumo = escaparHtml(itens.map(i => `${i.quantidade}x ${i.nome}`).join(', '));
           const data = new Date(p.criado_em).toLocaleDateString('pt-BR');
 
           return `
             <div class="pedido-card">
               <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
                 <strong>Reserva #${p.id}</strong>
-                <span class="status-tag">${p.status}</span>
+                <span class="status-tag">${escaparHtml(p.status)}</span>
               </div>
               <p style="font-size:0.9rem; margin-bottom:0.4rem;">${resumo}</p>
               <small style="color:#6b7280;">Data: ${data} • Total: <strong>R$ ${Number(p.valor_total).toFixed(2).replace('.', ',')}</strong></small>
@@ -770,16 +981,17 @@
         <div class="card">
           <div>
             <img 
-              src="${prod.imagem_url || '/img/microverdes.jpeg'}" 
-              alt="${prod.nome}" 
+              src="${escaparHtml(obterImagemProduto(prod))}"
+              alt="${escaparHtml(`Foto do produto ${prod.nome}`)}"
               class="card-img"
+              loading="lazy"
               onerror="tratarErroImagem(this)"
             />
             <span class="badge ${prod.categoria === 'esporte' ? 'esporte' : ''}">
-              ${prod.categoria === 'esporte' ? '⚡ Linha Esporte' : prod.categoria}
+              ${prod.categoria === 'esporte' ? '⚡ Linha Esporte' : escaparHtml(prod.categoria || '')}
             </span>
-            <h3>${prod.nome}</h3>
-            <p>${prod.descricao}</p>
+            <h3>${escaparHtml(prod.nome)}</h3>
+            <p>${escaparHtml(prod.descricao || '')}</p>
           </div>
           <div class="card-footer">
             <span class="preco">R$ ${Number(prod.preco).toFixed(2).replace('.', ',')}</span>
@@ -835,7 +1047,7 @@
       container.innerHTML = carrinho.map(item => `
         <div class="item-carrinho">
           <div>
-            <strong>${item.nome}</strong><br>
+            <strong>${escaparHtml(item.nome)}</strong><br>
             <small>${item.quantidade}x R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</small>
           </div>
           <button onclick="removerCarrinho(${item.id})">X</button>
@@ -908,6 +1120,7 @@
       }
     }
 
+    iniciarCarrosselHero();
     atualizarInterfaceUsuario();
     carregarProdutos();
     atualizarCarrinho();

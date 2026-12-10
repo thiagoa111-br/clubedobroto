@@ -31,3 +31,9 @@ Aplicação web desenvolvida para gestão e apresentação de microverdes do **C
 6. Aguarde o deploy e abra a URL fornecida pelo Render.
 
 O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL` e `JWT_SECRET` diretamente no painel da plataforma.
+
+## Administração de produtos
+
+Para autorizar administradores, configure `ADMIN_EMAILS` no `.env` local ou nas variáveis de ambiente da hospedagem com o e-mail de uma conta de cliente já cadastrada. Para mais de um administrador, separe os e-mails por vírgula. Não coloque essa configuração no código nem a envie ao GitHub.
+
+Depois de entrar no site com uma dessas contas, use o botão **Produtos** no cabeçalho. A página administrativa e as rotas de cadastro, edição e exclusão verificam a autorização no servidor.
