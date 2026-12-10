@@ -2,10 +2,10 @@ const express = require('express');
 const path = require('path');
 const router = express.Router();
 
-const produtoController = require('../controllers/ProdutoController');
+const produtoController = require('../controllers/produtoController');
 const adminProdutoController = require('../controllers/AdminProdutoController');
 const clienteController = require('../controllers/ClienteController');
-const pedidoController = require('../controllers/PedidoController');
+const pedidoController = require('../controllers/pedidoController');
 const authMiddleware = require('../middlewares/authMiddleware');
 const adminMiddleware = require('../middlewares/adminMiddleware');
 
