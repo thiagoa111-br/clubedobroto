@@ -30,11 +30,19 @@ Aplicação web desenvolvida para gestão e apresentação de microverdes do **C
 5. Informe a URL completa do PostgreSQL em `DATABASE_URL`.
 6. Aguarde o deploy e abra a URL fornecida pelo Render.
 
-O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL`, `JWT_SECRET` e `GOOGLE_MAPS_API_KEY` diretamente no painel da plataforma. Para habilitar sugestões e mapa, ative o faturamento e as APIs **Maps JavaScript API** e **Places API** no Google Cloud, e restrinja a chave aos domínios do site e a essas APIs. A chave é entregue ao navegador para carregar o mapa; não a trate como segredo e não a deixe sem restrições.
+O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL` e `JWT_SECRET` diretamente no painel da plataforma. Para desenvolvimento local, copie `.env.example` para `.env` e preencha essas variáveis.
 
-Para desenvolvimento local, copie `.env.example` para `.env` e preencha as variáveis. Sem `GOOGLE_MAPS_API_KEY`, o cadastro continua disponível com endereço manual e localização do dispositivo, e a tela informa que o mapa/autocomplete não está habilitado.
+O mapa de entrega usa Leaflet e tiles do OpenStreetMap, sem chave de API. O endereço é digitado manualmente; o cliente pode marcar o ponto no mapa ou compartilhar a localização do dispositivo. O mapa inclui atribuição ao OpenStreetMap e depende da disponibilidade e da política de uso dos tiles comunitários; não deve ser usado para pré-carregamento ou alto volume automatizado.
 
 O `schema.sql` adiciona as colunas de endereço de entrega de forma compatível com bancos existentes. Execute-o no PostgreSQL antes de publicar a nova versão.
+
+## Assinaturas e informações públicas
+
+A página inicial exibe produtos ativos da categoria `pacotes` cujo nome contém “Assinatura”. Os dados vêm do catálogo existente; o valor individual do plano é confirmado pelo WhatsApp. Ao renomear um plano pelo painel, mantenha a palavra “Assinatura” no título para que ele continue aparecendo na vitrine. O intervalo mensal, a taxa de entrega, o WhatsApp e o Instagram ficam em `public/js/store-config.js`, que também atualiza os links de contato nas páginas públicas. A área, o horário e os dados de contato estruturados para mecanismos de busca ficam no HTML da página inicial.
+
+O painel `/admin` permite que contas com papel `editor` ou `admin` cadastrem e editem os produtos. Veja a seção abaixo para conceder o papel editorial à conta do responsável. A área, o horário, o Instagram e os links das páginas informativas também aparecem na página inicial e devem ser mantidos consistentes ao atualizar os dados da loja.
+
+O pedido de assinatura é confirmado manualmente pelo WhatsApp; o site não cobra nem ativa renovação automática. Consulte as páginas **Como funciona** e **Privacidade** antes de alterar essas condições.
 
 ## Papéis e administração de produtos
 

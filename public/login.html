@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1b4332" />
+  <meta name="theme-color" content="#1E462D" />
+  <meta name="description" content="Acesse sua conta ou participe do Club do Broto e informe seu endereço de entrega." />
   <title>Entrar ou participar | Club do Broto</title>
   <link rel="stylesheet" href="/css/styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
   <link rel="stylesheet" href="/css/auth.css" />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+    defer
+  ></script>
   <script src="/js/auth.js" defer></script>
 </head>
 <body class="auth-page">
@@ -91,7 +104,7 @@
             <div class="delivery-heading">
               <span class="delivery-step">ENTREGA</span>
               <h3 id="delivery-title">Onde devemos entregar seus brotos?</h3>
-              <p>Marque o endereço e, se possível, o ponto exato de entrega.</p>
+              <p>Digite o endereço manualmente e marque o ponto exato no mapa. Atendemos Garopaba e Imbituba, SC; taxa de R$ 15 por entrega, de segunda a sexta, das 8h às 18h.</p>
             </div>
 
             <div class="auth-field">
@@ -107,14 +120,14 @@
                 </svg>
                 <span id="location-button-label">Usar minha localização atual</span>
               </button>
-              <span id="location-status" class="location-status" role="status" aria-live="polite">Você também pode marcar o ponto diretamente no mapa.</span>
+              <span id="location-status" class="location-status" role="status" aria-live="polite">Informe o endereço manualmente; depois use sua localização ou marque o ponto no mapa.</span>
             </div>
 
             <div class="map-shell">
-              <div id="delivery-map" class="delivery-map" role="region" aria-label="Mapa interativo de endereço de entrega"></div>
+              <div id="delivery-map" class="delivery-map" role="region" aria-label="Mapa OpenStreetMap de endereço de entrega" tabindex="0"></div>
               <div id="map-fallback" class="map-fallback" hidden>
                 <span class="map-fallback-icon" aria-hidden="true">⌖</span>
-                <strong>Mapa interativo indisponível</strong>
+                <strong>Mapa temporariamente indisponível</strong>
                 <span id="map-fallback-message">Preencha o endereço manualmente ou use sua localização atual.</span>
               </div>
             </div>
@@ -147,6 +160,7 @@
 
         <footer class="auth-footer">
           <a href="/">← Voltar para a loja</a>
+          <a href="/privacidade.html">Privacidade</a>
           <span>Feito com carinho, do broto à sua mesa.</span>
         </footer>
       </div>

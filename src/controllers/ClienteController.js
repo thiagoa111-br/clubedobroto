@@ -79,3 +79,47 @@ exports.login = async (req, res) => {
     res.status(500).json({ erro: 'Erro interno ao fazer login.' });
   }
 };
+
+exports.alterarSenha = async (req, res) => {
+  const { senhaAtual, novaSenha } = req.body;
+
+  if (typeof senhaAtual !== 'string' || typeof novaSenha !== 'string' || !senhaAtual || !novaSenha) {
+    return res.status(400).json({ erro: 'Informe a senha atual e a nova senha.' });
+  }
+
+  if (novaSenha.length < 12) {
+    return res.status(400).json({ erro: 'A nova senha deve ter pelo menos 12 caracteres.' });
+  }
+
+  if (senhaAtual === novaSenha) {
+    return res.status(400).json({ erro: 'A nova senha deve ser diferente da senha atual.' });
+  }
+
+  try {
+    const resultado = await db.query(
+      'SELECT senha_hash FROM clientes WHERE id = $1',
+      [req.clienteId]
+    );
+    const cliente = resultado.rows[0];
+
+    if (!cliente) {
+      return res.status(404).json({ erro: 'Conta não encontrada.' });
+    }
+
+    const senhaValida = await bcrypt.compare(senhaAtual, cliente.senha_hash);
+    if (!senhaValida) {
+      return res.status(401).json({ erro: 'A senha atual está incorreta.' });
+    }
+
+    const senhaHash = await bcrypt.hash(novaSenha, 10);
+    await db.query(
+      'UPDATE clientes SET senha_hash = $1 WHERE id = $2',
+      [senhaHash, req.clienteId]
+    );
+
+    return res.json({ mensagem: 'Senha alterada com sucesso.' });
+  } catch (erro) {
+    console.error('Erro ao alterar senha:', erro);
+    return res.status(500).json({ erro: 'Não foi possível alterar a senha.' });
+  }
+};

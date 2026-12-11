@@ -48,6 +48,8 @@
     .btn-excluir { background: #b42318; }
     .btn-excluir:hover { background: #912018; }
     .btn-secundario { color: #1b4332; background: #e6f4ea; }
+    .btn-exposicao { color: #1b4332; background: #e6f4ea; }
+    .btn-exposicao:hover { background: #ccebd8; }
 
     main {
       display: grid;
@@ -207,11 +209,12 @@
               <th scope="col">Produto</th>
               <th scope="col">Categoria</th>
               <th scope="col">Preço</th>
+              <th scope="col">Exposição</th>
               <th scope="col">Ações</th>
             </tr>
           </thead>
           <tbody id="lista-produtos">
-            <tr><td class="vazio" colspan="5">Carregando produtos...</td></tr>
+            <tr><td class="vazio" colspan="6">Carregando produtos...</td></tr>
           </tbody>
         </table>
       </div>
@@ -286,7 +289,7 @@
       );
 
       if (filtrados.length === 0) {
-        lista.innerHTML = '<tr><td class="vazio" colspan="5">Nenhum produto encontrado.</td></tr>';
+        lista.innerHTML = '<tr><td class="vazio" colspan="6">Nenhum produto encontrado.</td></tr>';
         return;
       }
 
@@ -298,9 +301,11 @@
           <td>${escaparHtml(produto.nome)}</td>
           <td>${escaparHtml(produto.categoria)}</td>
           <td>${escaparHtml(formatarPreco(produto.preco))}</td>
+          <td>${produto.ativo ? 'Publicado' : 'Oculto'}</td>
           <td>
             <div class="acoes-produto">
               <button type="button" data-acao="editar" data-id="${Number(produto.id)}">Editar</button>
+              <button class="btn-exposicao" type="button" data-acao="exposicao" data-id="${Number(produto.id)}">${produto.ativo ? 'Ocultar' : 'Expor'}</button>
               <button class="btn-excluir" type="button" data-acao="excluir" data-id="${Number(produto.id)}">Excluir</button>
             </div>
           </td>
@@ -329,7 +334,7 @@
         renderizarProdutos();
       } catch (erro) {
         mostrarMensagem(erro.message, 'erro');
-        lista.innerHTML = '<tr><td class="vazio" colspan="5">Não foi possível carregar os produtos.</td></tr>';
+        lista.innerHTML = '<tr><td class="vazio" colspan="6">Não foi possível carregar os produtos.</td></tr>';
       }
     }
 
@@ -374,6 +379,23 @@
       }
     }
 
+    async function alternarExposicao(id) {
+      const produto = produtos.find(item => Number(item.id) === id);
+      if (!produto) return;
+
+      const ativo = !produto.ativo;
+      try {
+        await requisicaoAdmin(`/api/admin/produtos/${id}/exposicao`, {
+          method: 'PUT',
+          body: JSON.stringify({ ativo })
+        });
+        mostrarMensagem(ativo ? 'Produto publicado na exposição.' : 'Produto ocultado da exposição.', 'sucesso');
+        await carregarDados();
+      } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+      }
+    }
+
     form.addEventListener('submit', async evento => {
       evento.preventDefault();
       mostrarMensagem('', '');
@@ -407,6 +429,7 @@
       if (!botao) return;
       const id = Number(botao.dataset.id);
       if (botao.dataset.acao === 'editar') editarProduto(id);
+      if (botao.dataset.acao === 'exposicao') alternarExposicao(id);
       if (botao.dataset.acao === 'excluir') excluirProduto(id);
     });
 

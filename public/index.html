@@ -3,79 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Club do Broto | Microverdes, Brotos & Nutrição Plant-Based</title>
+  <meta name="description" content="Assinaturas mensais de brotos e microverdes frescos do Club do Broto, com entrega em Garopaba e Imbituba, Santa Catarina." />
+  <title>Club do Broto | Assinaturas de Brotos e Microverdes</title>
+  <meta name="theme-color" content="#1E462D" />
+  <link rel="canonical" href="https://clubedobroto.onrender.com/" />
+  <link rel="icon" href="/img/logo%20club%20do%20broto.jpeg" type="image/jpeg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Club do Broto | Assinaturas frescas por Jaya" />
+  <meta property="og:description" content="Planos mensais de brotos e microverdes com entrega local em Garopaba e Imbituba, SC." />
+  <meta property="og:url" content="https://clubedobroto.onrender.com/" />
+  <meta property="og:image" content="https://clubedobroto.onrender.com/img/hero-brotos.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Club do Broto - Jaya",
+      "url": "https://clubedobroto.onrender.com/",
+      "telephone": "+5548991771617",
+      "sameAs": ["https://www.instagram.com/jayaburger108/"],
+      "areaServed": [
+        {"@type": "City", "name": "Garopaba"},
+        {"@type": "City", "name": "Imbituba"}
+      ]
+    }
+  </script>
 </head>
 <body>
 
-  <header>
-    <img class="logo" src="/img/logo%20club%20do%20broto.jpeg" alt="Club do Broto" />
+  <a class="skip-link" href="#planos">Pular para as assinaturas</a>
+  <header class="site-header">
+    <a class="logo-link" href="/" aria-label="Club do Broto, página inicial">
+      <img class="logo" src="/img/logo%20club%20do%20broto.jpeg" alt="Club do Broto" width="88" height="88" />
+    </a>
     <div class="header-acoes" id="area-usuario"></div>
   </header>
 
   <section class="hero">
     <div class="hero-slides" aria-hidden="true">
-      <img class="hero-slide ativo" src="/img/brotos%20de%20girassol%20imagem%20section%20hero.jpg" alt="" />
-      <img class="hero-slide" src="/img/Power%20Bow.jpg" alt="" />
-      <img class="hero-slide" src="/img/microverdes.jpeg" alt="" />
+      <img class="hero-slide ativo" src="/img/hero-brotos.jpg" alt="" fetchpriority="high" />
+      <img class="hero-slide" src="/img/hero-power-bowl.jpg" alt="" loading="lazy" decoding="async" />
+      <img class="hero-slide" src="/img/microverdes.jpeg" alt="" loading="lazy" decoding="async" />
     </div>
     <h1>Colhido fresco, direto para sua rotina</h1>
     <p>Microverdes vivos, brotos nutritivos e linha proteica plant-based desenvolvida para alta performance e saúde no dia a dia.</p>
-    <a id="btn-hero-cta" class="btn-hero-participar" href="/login.html?modo=cadastro">
-      🌱 Venha participar do Club do Broto
+    <a id="btn-hero-cta" class="btn-hero-participar" href="#planos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21v-8"></path>
+        <path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z"></path>
+        <path d="M12 16c0-4.5 2.5-7 7-7 0 4.5-2.5 7-7 7Z"></path>
+      </svg>
+      Conheça os planos mensais
     </a>
   </section>
 
-  <div class="catalogo">
-    <div class="filtros">
-      <button class="filtro-btn ativo" data-categoria="todos" onclick="filtrar('todos', this)">Todos</button>
-      <button class="filtro-btn" data-categoria="microverdes" onclick="filtrar('microverdes', this)">Microverdes</button>
-      <button class="filtro-btn" data-categoria="brotos" onclick="filtrar('brotos', this)">Brotos</button>
-      <button class="filtro-btn" data-categoria="pacotes" onclick="filtrar('pacotes', this)">Pacotes</button>
-      <button class="filtro-btn" data-categoria="esporte" onclick="filtrar('esporte', this)">⚡ Linha Esporte</button>
-    </div>
+  <section class="planos-intro" id="planos" aria-labelledby="planos-titulo">
+    <span class="section-kicker">CLUBE DO BROTO · POR JAYA</span>
+    <h2 id="planos-titulo">Frescor que chega toda semana</h2>
+    <p>Escolha uma assinatura mensal e receba brotos e microverdes frescos. Os detalhes e a disponibilidade são confirmados com nosso atendimento.</p>
+    <p class="faixa-planos">Planos mensais de <strong>R$ 108 a R$ 400</strong></p>
+    <p class="nota-entrega">Taxa de entrega: R$ 15 por entrega. Entregamos em Garopaba e Imbituba, SC.</p>
+  </section>
 
-    <main class="container">
-      <div id="lista-produtos" class="grid-produtos">
-        <p>Carregando catálogo fresco...</p>
-      </div>
-    </main>
-  </div>
-
-  <!-- Carrinho Lateral -->
-  <aside id="carrinho" class="carrinho-modal">
-    <div>
-      <div class="carrinho-header">
-        <h2>Sua Reserva</h2>
-        <button class="fechar-carrinho" onclick="toggleCarrinho()">&times;</button>
-      </div>
-      <div id="carrinho-itens" class="carrinho-itens"></div>
-    </div>
-
-    <div class="carrinho-total">
-      <div id="aviso-login" class="aviso-login-carrinho"></div>
-      <div id="checkout-endereco" class="checkout-endereco" aria-live="polite"></div>
-      <h3>Total: R$ <span id="valor-total">0,00</span></h3>
-      <button class="btn-finalizar" onclick="reservarEFinalizar()">Reservar Pedido & WhatsApp</button>
-    </div>
-  </aside>
-
-  <!-- Modal Minhas Reservas -->
-  <div id="modal-pedidos" class="overlay">
-    <div class="modal-box">
-      <div class="modal-topo">
-        <h3>Minhas Compras Reservadas</h3>
-        <button class="fechar-carrinho" onclick="fecharModal('modal-pedidos')">&times;</button>
-      </div>
-      <div id="lista-meus-pedidos">
-        <p>Carregando suas reservas...</p>
+  <main class="catalogo" aria-labelledby="planos-lista-titulo">
+    <div class="container">
+      <h2 class="sr-only" id="planos-lista-titulo">Planos de assinatura disponíveis</h2>
+      <div id="lista-produtos" class="grid-produtos" aria-label="Planos de assinatura" aria-live="polite" aria-busy="true">
+        <p>Carregando as assinaturas...</p>
       </div>
     </div>
-  </div>
+  </main>
 
+  <section class="entrega-resumo" aria-labelledby="entrega-resumo-titulo">
+    <div class="entrega-resumo-inner">
+      <div>
+        <span class="section-kicker">ENTREGA LOCAL</span>
+        <h2 id="entrega-resumo-titulo">Do cultivo à sua porta</h2>
+      </div>
+      <p><strong>Região:</strong> Garopaba e Imbituba, Santa Catarina</p>
+      <p><strong>Horário informado:</strong> segunda a sexta, das 8h às 18h</p>
+      <p><strong>Entrega:</strong> R$ 15 por entrega</p>
+      <a class="link-whatsapp" href="https://wa.me/5548991771617" data-store-whatsapp target="_blank" rel="noopener noreferrer">Tire dúvidas sobre a assinatura</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="/" aria-label="Club do Broto - início">
+      <img src="/img/logo%20club%20do%20broto.jpeg" alt="" width="44" height="44" />
+      <span>Club do Broto <small>por Jaya</small></span>
+    </a>
+    <div class="footer-contact">
+      <a href="https://wa.me/5548991771617" data-store-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp: <span data-store-phone>+55 (48) 99177-1617</span></a>
+      <a href="https://www.instagram.com/jayaburger108/" data-store-instagram target="_blank" rel="noopener noreferrer">@<span data-store-instagram-name>jayaburger108</span> no Instagram</a>
+    </div>
+    <nav class="footer-links" aria-label="Informações">
+      <a href="/como-funciona.html">Como funciona</a>
+      <a href="/privacidade.html">Privacidade</a>
+      <a href="/login.html?modo=cadastro">Criar conta</a>
+    </nav>
+    <p class="footer-note">Planos mensais são confirmados pelo WhatsApp. O site não realiza cobrança automática.</p>
+  </footer>
+
+  <script src="/js/store-config.js"></script>
   <script>
     let todosProdutos = [];
-    let carrinho = [];
     let tokenAdminVerificado = null;
     let administradorAtual = false;
     let verificandoAcessoAdmin = false;
@@ -101,8 +133,23 @@
         .toLowerCase();
     }
 
+    function obterLinkPlano(plano) {
+      const mensagem = [
+        'Olá! Tenho interesse em uma assinatura mensal do Club do Broto.',
+        `Plano: ${plano.nome}`,
+        `Faixa mensal informada: R$ ${window.CDB_STORE.precoMinimo} a R$ ${window.CDB_STORE.precoMaximo}.`,
+        `Taxa de entrega: R$ ${Number(window.CDB_STORE.taxaEntrega).toFixed(2).replace('.', ',')} por entrega.`,
+        'Gostaria de confirmar o valor, o conteúdo e a agenda deste plano.',
+      ].join('\n');
+      return `https://wa.me/${window.CDB_STORE.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    }
+
     function obterImagemProduto(produto) {
       const textoProduto = normalizarTexto(`${produto.nome || ''} ${produto.descricao || ''}`);
+      if (textoProduto.includes('pacote assinatura chef')) {
+        return '/img/assinatura-chef.jpg';
+      }
+
       if (textoProduto.includes('almondegas veganas proteicas')) {
         return '/img/almondegas veganas.jpeg';
       }
@@ -168,32 +215,6 @@
       })[caractere]);
     }
 
-    function obterLinkGoogleMaps(cliente) {
-      if (
-        cliente.delivery_latitude === null ||
-        cliente.delivery_latitude === undefined ||
-        cliente.delivery_longitude === null ||
-        cliente.delivery_longitude === undefined
-      ) {
-        return '';
-      }
-
-      const latitude = Number(cliente.delivery_latitude);
-      const longitude = Number(cliente.delivery_longitude);
-      if (
-        !Number.isFinite(latitude) ||
-        !Number.isFinite(longitude) ||
-        latitude < -90 ||
-        latitude > 90 ||
-        longitude < -180 ||
-        longitude > 180
-      ) {
-        return '';
-      }
-
-      return `https://www.google.com/maps?q=${latitude},${longitude}`;
-    }
-
     function inserirBotaoAdmin() {
       const area = document.getElementById('area-usuario');
       if (!area || area.querySelector('.btn-admin')) return;
@@ -201,9 +222,9 @@
       const botao = document.createElement('button');
       botao.type = 'button';
       botao.className = 'btn-header btn-admin';
-      botao.textContent = '⚙ Produtos';
+      botao.textContent = 'Gerenciar produtos';
       botao.addEventListener('click', acessarAdmin);
-      area.insertBefore(botao, area.querySelector('.btn-carrinho'));
+      area.appendChild(botao);
     }
 
     async function verificarAcessoAdmin() {
@@ -263,64 +284,23 @@
     function atualizarInterfaceUsuario() {
       const cliente = getCliente();
       const area = document.getElementById('area-usuario');
-      const aviso = document.getElementById('aviso-login');
-      const checkoutEndereco = document.getElementById('checkout-endereco');
       const heroCta = document.getElementById('btn-hero-cta');
-      const qtd = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
 
       if (cliente) {
         area.innerHTML = `
           <span class="saudacao-usuario">Olá, <strong>${escaparHtml(cliente.nome.split(' ')[0])}</strong></span>
-          <button class="btn-header" onclick="abrirMeusPedidos()">📦 Minhas Reservas</button>
           <a class="btn-header" href="/login.html?modo=endereco">Meu endereço</a>
-          <button class="btn-header" onclick="sair()">Sair</button>
-          <button class="btn-carrinho" onclick="toggleCarrinho()">
-            🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
-          </button>
+          <button class="btn-header" type="button" onclick="sair()">Sair</button>
         `;
         verificarAcessoAdmin();
-        if (heroCta) heroCta.classList.add('hero-cta-oculto');
-        aviso.classList.add('autenticado');
-        aviso.innerHTML = `Reservando como <strong>${escaparHtml(cliente.nome)}</strong>`;
-        if (cliente.delivery_address && cliente.delivery_number) {
-          const endereco = [
-            cliente.delivery_address,
-            cliente.delivery_number,
-            cliente.delivery_complement,
-            cliente.delivery_reference,
-          ].filter(Boolean).map(escaparHtml).join(', ');
-          const linkMapa = obterLinkGoogleMaps(cliente);
-          checkoutEndereco.innerHTML = `
-            <p><strong>Endereço de entrega</strong><br>${endereco}</p>
-            <a href="/login.html?modo=endereco">Editar endereço</a>
-            ${linkMapa ? ` · <a href="${linkMapa}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>` : ''}
-          `;
-        } else {
-          checkoutEndereco.innerHTML = `
-            <p>Adicione seu endereço para concluir a reserva.</p>
-            <a href="/login.html?modo=endereco&next=checkout">Cadastrar endereço</a>
-          `;
-        }
+        if (heroCta) heroCta.classList.remove('hero-cta-oculto');
       } else {
         area.innerHTML = `
           <a class="btn-header" href="/login.html?modo=login">Entrar</a>
-          <a class="btn-participar" href="/login.html?modo=cadastro">Venha participar do Club do Broto</a>
-          <button class="btn-carrinho" onclick="toggleCarrinho()">
-            🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
-          </button>
+          <a class="btn-participar" href="/login.html?modo=cadastro">Criar conta</a>
         `;
         if (heroCta) heroCta.classList.remove('hero-cta-oculto');
-        aviso.classList.remove('autenticado');
-        aviso.innerHTML = 'Entre ou clique em "Venha participar do Club do Broto" para vincular sua reserva.';
-        checkoutEndereco.innerHTML = `
-          <p>Entre para ver ou cadastrar seu endereço de entrega.</p>
-          <a href="/login.html?modo=login&next=checkout">Entrar ou criar conta</a>
-        `;
       }
-    }
-
-    function fecharModal(id) {
-      document.getElementById(id).classList.remove('ativo');
     }
 
     async function sair() {
@@ -344,275 +324,72 @@
       atualizarInterfaceUsuario();
     }
 
-    async function abrirMeusPedidos() {
-      const container = document.getElementById('lista-meus-pedidos');
-      container.innerHTML = '<p>Carregando suas reservas...</p>';
-      document.getElementById('modal-pedidos').classList.add('ativo');
-
-      try {
-        const resp = await fetch('/api/pedidos/meus', {
-          headers: { Authorization: `Bearer ${getToken()}` },
-        });
-        const pedidos = await resp.json();
-
-        if (!resp.ok) {
-          container.innerHTML = `<p class="erro-msg">${pedidos.erro}</p>`;
-          return;
-        }
-
-        if (!pedidos.length) {
-          container.innerHTML = '<p class="pedido-vazio">Você ainda não possui compras reservadas.</p>';
-          return;
-        }
-
-        container.innerHTML = pedidos.map(p => {
-          const itens = typeof p.itens === 'string' ? JSON.parse(p.itens) : p.itens;
-          const resumo = escaparHtml(itens.map(i => `${i.quantidade}x ${i.nome}`).join(', '));
-          const data = new Date(p.criado_em).toLocaleDateString('pt-BR');
-
-          return `
-            <div class="pedido-card">
-              <div class="pedido-cabecalho">
-                <strong>Reserva #${p.id}</strong>
-                <span class="status-tag">${escaparHtml(p.status)}</span>
-              </div>
-              <p class="pedido-resumo">${resumo}</p>
-              <small class="pedido-detalhes">Data: ${data} • Total: <strong>R$ ${Number(p.valor_total).toFixed(2).replace('.', ',')}</strong></small>
-            </div>
-          `;
-        }).join('');
-      } catch (erro) {
-        container.innerHTML = '<p class="erro-msg">Erro ao carregar reservas.</p>';
-      }
-    }
-
     function tratarErroImagem(img) {
       img.onerror = null;
       img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
           <rect width="400" height="200" fill="#e6f4ea"/>
-          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1b4332">🌱 Club do Broto</text>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1E462D">🌱 Club do Broto</text>
         </svg>`
       );
     }
 
     async function carregarProdutos() {
+      const container = document.getElementById('lista-produtos');
       try {
         const resposta = await fetch('/api/produtos');
-        todosProdutos = await resposta.json();
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+        const produtos = await resposta.json();
+        if (!Array.isArray(produtos)) throw new Error('Resposta inválida do catálogo.');
+
+        todosProdutos = produtos.filter(produto =>
+          produto.ativo !== false &&
+          produto.categoria === 'pacotes' &&
+          /assinatura/i.test(produto.nome || '')
+        );
         renderizarProdutos(todosProdutos);
       } catch (erro) {
-        document.getElementById('lista-produtos').innerHTML =
-          '<p>Erro ao carregar os produtos. Verifique se o servidor está rodando.</p>';
+        console.error('Não foi possível carregar as assinaturas:', erro);
+        container.setAttribute('aria-busy', 'false');
+        container.innerHTML =
+          '<p class="estado-catalogo">Não foi possível carregar os planos agora. Tente novamente em instantes ou fale com nosso atendimento.</p>';
       }
     }
 
     function renderizarProdutos(lista) {
       const container = document.getElementById('lista-produtos');
+      container.setAttribute('aria-busy', 'false');
       if (!lista.length) {
-        container.innerHTML = '<p>Nenhum produto encontrado nesta categoria.</p>';
+        container.innerHTML = '<p class="estado-catalogo">No momento, os planos estão sendo atualizados. Consulte nosso atendimento pelo WhatsApp.</p>';
         return;
       }
 
       container.innerHTML = lista.map(prod => `
-        <div class="card">
+        <article class="card plano-card">
           <div>
             <img 
               src="${escaparHtml(obterImagemProduto(prod))}"
               alt="${escaparHtml(`Foto do produto ${prod.nome}`)}"
               class="card-img"
               loading="lazy"
+              decoding="async"
               onerror="tratarErroImagem(this)"
             />
-            <span class="badge ${prod.categoria === 'esporte' ? 'esporte' : ''}">
-              ${prod.categoria === 'esporte' ? '⚡ Linha Esporte' : escaparHtml(prod.categoria || '')}
-            </span>
+            <span class="badge">Assinatura mensal</span>
             <h3>${escaparHtml(prod.nome)}</h3>
             <p>${escaparHtml(prod.descricao || '')}</p>
           </div>
           <div class="card-footer">
-            <span class="preco">R$ ${Number(prod.preco).toFixed(2).replace('.', ',')}</span>
-            <button class="btn-add" onclick="adicionarCarrinho(${prod.id})">+ Adicionar</button>
+            <span class="preco">Consulte o valor</span>
+          <a class="btn-add" href="${escaparHtml(obterLinkPlano(prod))}" target="_blank" rel="noopener noreferrer">Quero este plano</a>
           </div>
-        </div>
+        </article>
       `).join('');
     }
 
-    function filtrar(categoria, botao) {
-      document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('ativo'));
-      botao.classList.add('ativo');
-
-      if (categoria === 'todos') {
-        renderizarProdutos(todosProdutos);
-      } else {
-        const filtrados = todosProdutos.filter(p => p.categoria === categoria);
-        renderizarProdutos(filtrados);
-      }
-    }
-
-    function adicionarCarrinho(id) {
-      const produto = todosProdutos.find(p => p.id === id);
-      const existente = carrinho.find(item => item.id === id);
-
-      if (existente) {
-        existente.quantidade += 1;
-      } else {
-        carrinho.push({ ...produto, quantidade: 1 });
-      }
-      atualizarCarrinho();
-    }
-
-    function removerCarrinho(id) {
-      carrinho = carrinho.filter(item => item.id !== id);
-      atualizarCarrinho();
-    }
-
-    function atualizarCarrinho() {
-      const container = document.getElementById('carrinho-itens');
-      const qtdTotal = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
-      const valorTotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) * item.quantidade), 0);
-
-      const qtdEl = document.getElementById('qtd-carrinho');
-      if (qtdEl) qtdEl.innerText = qtdTotal;
-      document.getElementById('valor-total').innerText = valorTotal.toFixed(2).replace('.', ',');
-
-      if (!carrinho.length) {
-        container.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
-        return;
-      }
-
-      container.innerHTML = carrinho.map(item => `
-        <div class="item-carrinho">
-          <div>
-            <strong>${escaparHtml(item.nome)}</strong><br>
-            <small>${item.quantidade}x R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</small>
-          </div>
-          <button onclick="removerCarrinho(${item.id})">X</button>
-        </div>
-      `).join('');
-    }
-
-    function toggleCarrinho() {
-      document.getElementById('carrinho').classList.toggle('aberto');
-    }
-
-    function preservarCarrinhoParaCheckout() {
-      try {
-        sessionStorage.setItem('cdb_carrinho_checkout', JSON.stringify(carrinho));
-        return true;
-      } catch (erro) {
-        console.error('Não foi possível preservar o carrinho:', erro);
-        alert('Não foi possível manter seu carrinho para o login. Tente novamente.');
-        return false;
-      }
-    }
-
-    function restaurarCarrinhoPendente() {
-      try {
-        const salvo = sessionStorage.getItem('cdb_carrinho_checkout');
-        if (!salvo) return;
-
-        const itens = JSON.parse(salvo);
-        if (
-          !Array.isArray(itens) ||
-          itens.some(item => !Number.isInteger(item.id) || !Number.isInteger(item.quantidade) || item.quantidade < 1)
-        ) {
-          throw new Error('O carrinho salvo contém itens inválidos.');
-        }
-
-        carrinho = itens;
-        sessionStorage.removeItem('cdb_carrinho_checkout');
-      } catch (erro) {
-        console.error('Não foi possível restaurar o carrinho:', erro);
-        alert('Não foi possível restaurar seu carrinho. Refaça a seleção dos produtos.');
-      }
-    }
-
-    async function reservarEFinalizar() {
-      if (!carrinho.length) {
-        alert('Adicione pelo menos um produto ao carrinho!');
-        return;
-      }
-
-      const token = getToken();
-      const cliente = getCliente();
-
-      if (!token || !cliente) {
-        if (preservarCarrinhoParaCheckout()) {
-          window.location.href = '/login.html?modo=login&next=checkout';
-        }
-        return;
-      }
-
-      if (!cliente.delivery_address || !cliente.delivery_number || !cliente.delivery_phone) {
-        if (preservarCarrinhoParaCheckout()) {
-          window.location.href = '/login.html?modo=endereco&next=checkout';
-        }
-        return;
-      }
-
-      const valorTotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) * item.quantidade), 0);
-
-      try {
-        const resp = await fetch('/api/pedidos', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            itens: carrinho.map(item => ({
-              produto_id: item.id,
-              quantidade: item.quantidade,
-            })),
-            valor_total: valorTotal.toFixed(2),
-          }),
-        });
-
-        const pedidoCriado = await resp.json();
-
-        if (!resp.ok) {
-          alert(pedidoCriado.erro || 'Erro ao reservar pedido.');
-          if (resp.status === 401) sair();
-          return;
-        }
-
-        const telefoneEmpresa = '5500000000000'; // Troque pelo seu número com 55 + DDD
-        let mensagem = `Olá, *Club do Broto*! Fiz a *Reserva #${pedidoCriado.id}* pelo site:\n\n`;
-        mensagem += `*Cliente:* ${cliente.nome}\n\n`;
-        const linkMapa = obterLinkGoogleMaps(cliente);
-        mensagem += `*Entrega:* ${cliente.delivery_address}, ${cliente.delivery_number}`;
-        if (cliente.delivery_complement) mensagem += `, ${cliente.delivery_complement}`;
-        if (cliente.delivery_reference) mensagem += `\n*Referência:* ${cliente.delivery_reference}`;
-        if (cliente.delivery_phone) mensagem += `\n*Contato para entrega:* ${cliente.delivery_phone}`;
-        if (linkMapa) mensagem += `\n*Localização:* ${linkMapa}`;
-        mensagem += '\n\n';
-
-        carrinho.forEach(item => {
-          mensagem += `• ${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}\n`;
-        });
-
-        mensagem += `\n*Total Reservado: R$ ${valorTotal.toFixed(2).replace('.', ',')}*`;
-
-        carrinho = [];
-        atualizarCarrinho();
-        toggleCarrinho();
-
-        const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
-        window.open(url, '_blank');
-      } catch (erro) {
-        alert('Erro de conexão ao salvar sua reserva.');
-      }
-    }
-
-    restaurarCarrinhoPendente();
     iniciarCarrosselHero();
     atualizarInterfaceUsuario();
     carregarProdutos();
-    atualizarCarrinho();
-    if (new URLSearchParams(window.location.search).get('checkout') === '1') {
-      toggleCarrinho();
-    }
   </script>
 </body>
 </html>

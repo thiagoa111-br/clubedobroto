@@ -73,7 +73,7 @@ function validarProduto(dados) {
 exports.listarProdutos = async (req, res) => {
   try {
     const resultado = await db.query(
-      'SELECT id, nome, descricao, categoria, preco, imagem_url FROM produtos ORDER BY id DESC'
+      'SELECT id, nome, descricao, categoria, preco, imagem_url, ativo FROM produtos ORDER BY id DESC'
     );
     return res.json(resultado.rows);
   } catch (erro) {
@@ -109,7 +109,7 @@ exports.criarProduto = async (req, res) => {
     const resultado = await db.query(
       `INSERT INTO produtos (nome, descricao, categoria, preco, imagem_url)
        VALUES ($1, $2, $3, $4, $5)
-       RETURNING id, nome, descricao, categoria, preco, imagem_url`,
+       RETURNING id, nome, descricao, categoria, preco, imagem_url, ativo`,
       [nome, descricao, categoria, preco, imagemUrl]
     );
     return res.status(201).json(resultado.rows[0]);
@@ -134,7 +134,7 @@ exports.editarProduto = async (req, res) => {
       `UPDATE produtos
        SET nome = $1, descricao = $2, categoria = $3, preco = $4, imagem_url = $5
        WHERE id = $6
-       RETURNING id, nome, descricao, categoria, preco, imagem_url`,
+       RETURNING id, nome, descricao, categoria, preco, imagem_url, ativo`,
       [nome, descricao, categoria, preco, imagemUrl, id]
     );
 
@@ -145,6 +145,30 @@ exports.editarProduto = async (req, res) => {
   } catch (erro) {
     console.error('Erro ao editar produto:', erro);
     return res.status(500).json({ erro: 'Não foi possível salvar as alterações do produto.' });
+  }
+};
+
+exports.atualizarExposicao = async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) {
+    return res.status(400).json({ erro: 'Identificador de produto inválido.' });
+  }
+  if (typeof req.body?.ativo !== 'boolean') {
+    return res.status(400).json({ erro: 'Informe se o produto deve ficar visível na exposição.' });
+  }
+
+  try {
+    const resultado = await db.query(
+      'UPDATE produtos SET ativo = $1 WHERE id = $2 RETURNING id, ativo',
+      [req.body.ativo, id]
+    );
+    if (resultado.rows.length === 0) {
+      return res.status(404).json({ erro: 'Produto não encontrado.' });
+    }
+    return res.json(resultado.rows[0]);
+  } catch (erro) {
+    console.error('Erro ao atualizar exposição do produto:', erro);
+    return res.status(500).json({ erro: 'Não foi possível atualizar a exposição do produto.' });
   }
 };
 

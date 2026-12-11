@@ -2,7 +2,7 @@ const db = require('../config/db');
 
 exports.listarProdutos = async (req, res) => {
   try {
-    const resultado = await db.query('SELECT * FROM produtos ORDER BY id ASC');
+    const resultado = await db.query('SELECT * FROM produtos WHERE ativo = TRUE ORDER BY id ASC');
     res.json(resultado.rows);
   } catch (erro) {
     console.error('Erro ao buscar produtos:', erro);

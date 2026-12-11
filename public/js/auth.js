@@ -28,8 +28,6 @@ const authElements = {
 let authMode = 'login';
 let deliveryMap = null;
 let deliveryMarker = null;
-let deliveryGeocoder = null;
-let mapsReady = false;
 let selectedAddress = '';
 
 function getClientToken() {
@@ -83,7 +81,7 @@ function setMode(mode) {
   }
 
   showFeedback('', false);
-  if (!isLogin && mapsReady) initializeDeliveryMap();
+  if (!isLogin) initializeDeliveryMap();
   if (isProfile) loadDeliveryProfile();
 }
 
@@ -108,7 +106,7 @@ function fillDeliveryFields(client) {
       lat: Number(authElements.latitude.value),
       lng: Number(authElements.longitude.value),
     };
-    updateMapPoint(point, false);
+    updateMapPoint(point);
   }
 }
 
@@ -154,143 +152,80 @@ function showMapFallback(message) {
   authElements.mapFallbackMessage.textContent = message;
 }
 
-function updateMapPoint(point, reverseGeocode) {
+function updateMapPoint(point) {
   const latitude = typeof point.lat === 'function' ? point.lat() : point.lat;
   const longitude = typeof point.lng === 'function' ? point.lng() : point.lng;
-  const position = { lat: latitude, lng: longitude };
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    setLocationStatus('Não foi possível definir esse ponto. Tente novamente.');
+    return;
+  }
 
   authElements.latitude.value = latitude.toFixed(7);
   authElements.longitude.value = longitude.toFixed(7);
 
-  if (deliveryMap && deliveryMarker) {
-    deliveryMap.setCenter(position);
-    deliveryMap.setZoom(Math.max(deliveryMap.getZoom() || 15, 15));
-    deliveryMarker.setPosition(position);
-    deliveryMarker.setMap(deliveryMap);
+  if (deliveryMap) {
+    const position = [latitude, longitude];
+    deliveryMap.setView(position, Math.max(deliveryMap.getZoom(), 15));
+    if (!deliveryMarker) {
+      deliveryMarker = window.L.marker(position, { draggable: true }).addTo(deliveryMap);
+      deliveryMarker.on('dragend', (event) => updateMapPoint(event.target.getLatLng()));
+    } else {
+      deliveryMarker.setLatLng(position);
+    }
   }
 
-  if (reverseGeocode && deliveryGeocoder) {
-    deliveryGeocoder.geocode({ location: position }, (results, status) => {
-      if (status === 'OK' && results && results[0]) {
-        authElements.address.value = results[0].formatted_address;
-        selectedAddress = authElements.address.value;
-        setLocationStatus('Localização identificada. Confira o número e o complemento.');
-      } else {
-        setLocationStatus('Ponto marcado. Confira ou digite o endereço para entrega.');
-      }
-    });
-  } else {
-    setLocationStatus('Ponto de entrega marcado no mapa.');
-  }
+  selectedAddress = authElements.address.value;
+  setLocationStatus('Ponto marcado. Confira o endereço e o número antes de salvar.');
 }
 
 function initializeDeliveryMap() {
-  if (!mapsReady || deliveryMap || authElements.signupForm.hidden) return;
+  if (deliveryMap || authElements.signupForm.hidden) return;
+  if (!window.L) {
+    showMapFallback('Não foi possível carregar o mapa. Você ainda pode preencher o endereço e usar a localização do dispositivo.');
+    setLocationStatus('Mapa indisponível; endereço manual continua funcionando.');
+    return;
+  }
 
   authElements.map.hidden = false;
   authElements.mapFallback.hidden = true;
-  deliveryMap = new google.maps.Map(authElements.map, {
-    center: { lat: -14.235, lng: -51.9253 },
-    zoom: 4,
-    mapTypeControl: false,
-    streetViewControl: false,
-    fullscreenControl: true,
-    gestureHandling: 'cooperative',
-  });
-  deliveryMarker = new google.maps.Marker({ map: null, draggable: true });
-  deliveryGeocoder = new google.maps.Geocoder();
+  deliveryMap = window.L.map(authElements.map, {
+    scrollWheelZoom: false,
+    keyboard: true,
+  }).setView([-28.13, -48.64], 10);
 
-  deliveryMap.addListener('click', (event) => {
-    if (event.latLng) updateMapPoint(event.latLng, true);
-  });
-  deliveryMarker.addListener('dragend', (event) => {
-    if (event.latLng) updateMapPoint(event.latLng, true);
-  });
+  window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(deliveryMap);
 
-  const autocomplete = new google.maps.places.Autocomplete(authElements.address, {
-    fields: ['formatted_address', 'geometry'],
-    types: ['address'],
-  });
-  autocomplete.addListener('place_changed', () => {
-    const place = autocomplete.getPlace();
-    if (!place.geometry || !place.geometry.location) {
-      setLocationStatus('Selecione uma sugestão com endereço completo ou marque o ponto no mapa.');
-      return;
-    }
-
-    authElements.address.value = place.formatted_address || authElements.address.value;
-    selectedAddress = authElements.address.value;
-    updateMapPoint(place.geometry.location, false);
+  deliveryMap.on('click', (event) => {
+    updateMapPoint(event.latlng);
   });
 
   authElements.address.addEventListener('input', () => {
     if (authElements.address.value !== selectedAddress) {
+      const hadPoint = authElements.latitude.value || authElements.longitude.value;
       authElements.latitude.value = '';
       authElements.longitude.value = '';
-      if (deliveryMarker) deliveryMarker.setMap(null);
+      if (deliveryMarker) {
+        deliveryMap.removeLayer(deliveryMarker);
+        deliveryMarker = null;
+      }
+      if (hadPoint) {
+        setLocationStatus('O endereço mudou. Marque novamente o ponto no mapa para atualizar as coordenadas.');
+      }
     }
   });
 
   if (authElements.latitude.value && authElements.longitude.value) {
-    updateMapPoint({
-      lat: Number(authElements.latitude.value),
-      lng: Number(authElements.longitude.value),
-    }, false);
-  }
-  setLocationStatus('Pesquise o endereço, use sua localização ou arraste o marcador.');
-}
-
-function loadGoogleMaps(apiKey) {
-  return new Promise((resolve, reject) => {
-    const callbackName = 'onClubDoBrotoMapsReady';
-    const timeout = window.setTimeout(() => {
-      delete window[callbackName];
-      reject(new Error('O carregamento do Google Maps expirou.'));
-    }, 15000);
-
-    window[callbackName] = () => {
-      window.clearTimeout(timeout);
-      mapsReady = true;
-      resolve();
-    };
-
-    const script = document.createElement('script');
-    const params = new URLSearchParams({
-      key: apiKey,
-      libraries: 'places',
-      callback: callbackName,
-      loading: 'async',
-    });
-    script.src = `https://maps.googleapis.com/maps/api/js?${params.toString()}`;
-    script.async = true;
-    script.onerror = () => {
-      window.clearTimeout(timeout);
-      delete window[callbackName];
-      reject(new Error('Não foi possível carregar o Google Maps.'));
-    };
-    document.head.appendChild(script);
-  });
-}
-
-async function configureGoogleMaps() {
-  try {
-    const response = await fetch('/api/config/public');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const config = await response.json();
-
-    if (!config.googleMapsApiKey) {
-      showMapFallback('A chave do Google Maps ainda não foi configurada. Você pode informar o endereço manualmente ou compartilhar sua localização.');
-      setLocationStatus('Mapa e sugestões indisponíveis; endereço manual continua funcionando.');
-      return;
+    const latitude = Number(authElements.latitude.value);
+    const longitude = Number(authElements.longitude.value);
+    if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+      updateMapPoint({ lat: latitude, lng: longitude });
     }
-
-    await loadGoogleMaps(config.googleMapsApiKey);
-    initializeDeliveryMap();
-  } catch (error) {
-    console.error('Erro ao configurar o Google Maps:', error);
-    showMapFallback('Não foi possível carregar o Google Maps. Informe o endereço manualmente ou use sua localização atual.');
-    setLocationStatus('Mapa indisponível no momento; endereço manual continua funcionando.');
   }
+  window.requestAnimationFrame(() => deliveryMap.invalidateSize());
+  setLocationStatus('Digite o endereço, use sua localização ou clique/arraste o marcador.');
 }
 
 function useCurrentLocation() {
@@ -309,7 +244,7 @@ function useCurrentLocation() {
       updateMapPoint({
         lat: result.coords.latitude,
         lng: result.coords.longitude,
-      }, Boolean(deliveryGeocoder));
+      });
       authElements.locationButton.disabled = false;
       authElements.locationButton.setAttribute('aria-busy', 'false');
       authElements.locationButtonLabel.textContent = 'Usar minha localização atual';
@@ -463,4 +398,3 @@ setMode(initialMode);
 if (authParams.get('modo') === 'endereco' && !getClientToken()) {
   showFeedback('Entre na sua conta para acessar e atualizar o endereço de entrega.', true);
 }
-configureGoogleMaps();
