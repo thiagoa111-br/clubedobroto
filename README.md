@@ -32,8 +32,21 @@ Aplicação web desenvolvida para gestão e apresentação de microverdes do **C
 
 O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL` e `JWT_SECRET` diretamente no painel da plataforma.
 
-## Administração de produtos
+## Papéis e administração de produtos
 
-Para autorizar administradores, configure `ADMIN_EMAILS` no `.env` local ou nas variáveis de ambiente da hospedagem com o e-mail de uma conta de cliente já cadastrada. Para mais de um administrador, separe os e-mails por vírgula. Não coloque essa configuração no código nem a envie ao GitHub.
+Novos clientes recebem o papel `customer`. Os papéis `editor` e `admin` podem acessar o painel de produtos; o papel é consultado no banco em cada requisição protegida, portanto não depende de uma lista de e-mails nem de um valor confiado pelo navegador.
 
-Depois de entrar no site com uma dessas contas, use o botão **Produtos** no cabeçalho. A página administrativa e as rotas de cadastro, edição e exclusão verificam a autorização no servidor.
+Para ativar o primeiro editor:
+
+1. Execute o arquivo `schema.sql` no PostgreSQL para adicionar a coluna `clientes.role`.
+2. Crie a conta pelo formulário do site.
+3. No SQL editor do banco, atribua o papel à conta cadastrada, substituindo o e-mail de exemplo:
+   ```sql
+   UPDATE clientes
+   SET role = 'editor'
+   WHERE lower(email) = lower('thiago@example.com')
+   RETURNING id, nome, role;
+   ```
+4. Saia e entre novamente no site. O botão **Produtos** aparecerá para a conta autorizada.
+
+Não disponibilize uma rota pública para alterar papéis. Atribua ou revogue papéis diretamente por um operador autorizado no banco. As rotas de criação, edição, exposição e exclusão de produtos verificam o papel no servidor. **Ocultar** retira o produto da vitrine sem apagá-lo.

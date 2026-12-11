@@ -4,8 +4,27 @@ CREATE TABLE IF NOT EXISTS clientes (
   email VARCHAR(180) NOT NULL UNIQUE,
   whatsapp VARCHAR(30) NOT NULL,
   senha_hash TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'customer',
   criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE clientes
+  ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'customer';
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conname = 'clientes_role_check'
+      AND conrelid = 'public.clientes'::regclass
+  ) THEN
+    ALTER TABLE clientes
+      ADD CONSTRAINT clientes_role_check
+      CHECK (role IN ('customer', 'editor', 'admin'));
+  END IF;
+END
+$$;
 
 CREATE TABLE IF NOT EXISTS produtos (
   id SERIAL PRIMARY KEY,
@@ -14,8 +33,12 @@ CREATE TABLE IF NOT EXISTS produtos (
   categoria VARCHAR(50),
   preco NUMERIC(10, 2) NOT NULL,
   imagem_url TEXT,
+  ativo BOOLEAN NOT NULL DEFAULT TRUE,
   criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE produtos
+  ADD COLUMN IF NOT EXISTS ativo BOOLEAN NOT NULL DEFAULT TRUE;
 
 CREATE TABLE IF NOT EXISTS pedidos (
   id SERIAL PRIMARY KEY,

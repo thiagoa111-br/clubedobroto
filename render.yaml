@@ -13,5 +13,3 @@ services:
         generateValue: true
       - key: NODE_ENV
         value: production
-      - key: ADMIN_EMAILS
-        sync: false

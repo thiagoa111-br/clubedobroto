@@ -3,32 +3,22 @@ const db = require('../config/db');
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const ADMIN_SESSION_COOKIE = 'cdb_admin_session';
+const rolesComAcessoEditorial = new Set(['editor', 'admin']);
 
-async function verificarAdministrador(req, res, next) {
-  const emailsAutorizados = new Set(
-    String(process.env.ADMIN_EMAILS || '')
-      .split(',')
-      .map((email) => email.trim().toLowerCase())
-      .filter(Boolean)
-  );
-
-  if (emailsAutorizados.size === 0) {
-    return res.status(503).json({ erro: 'A administração ainda não está configurada no servidor.' });
-  }
-
+async function verificarEditor(req, res, next) {
   try {
-    const resultado = await db.query('SELECT email FROM clientes WHERE id = $1', [req.clienteId]);
-    const email = resultado.rows[0]?.email?.trim().toLowerCase();
+    const resultado = await db.query('SELECT role FROM clientes WHERE id = $1', [req.clienteId]);
+    const role = resultado.rows[0]?.role;
 
-    if (!email || !emailsAutorizados.has(email)) {
-      return res.status(403).json({ erro: 'Acesso restrito a administradores.' });
+    if (!rolesComAcessoEditorial.has(role)) {
+      return res.status(403).json({ erro: 'Acesso restrito a editores e administradores.' });
     }
 
-    req.clienteEmail = email;
+    req.clienteRole = role;
     return next();
   } catch (erro) {
-    console.error('Erro ao verificar acesso administrativo:', erro);
-    return res.status(500).json({ erro: 'Não foi possível verificar a autorização administrativa.' });
+    console.error('Erro ao verificar papel editorial:', erro);
+    return res.status(500).json({ erro: 'Não foi possível verificar a autorização editorial.' });
   }
 }
 
@@ -51,13 +41,13 @@ function verificarPaginaAdmin(req, res, next) {
     }
 
     req.clienteId = decodificado.id;
-    return verificarAdministrador(req, res, next);
+    return verificarEditor(req, res, next);
   } catch (erro) {
     return res.status(401).type('text').send('Sua sessão administrativa expirou. Acesse novamente pelo site.');
   }
 }
 
-verificarAdministrador.verificarPaginaAdmin = verificarPaginaAdmin;
-verificarAdministrador.ADMIN_SESSION_COOKIE = ADMIN_SESSION_COOKIE;
+verificarEditor.verificarPaginaAdmin = verificarPaginaAdmin;
+verificarEditor.ADMIN_SESSION_COOKIE = ADMIN_SESSION_COOKIE;
 
-module.exports = verificarAdministrador;
+module.exports = verificarEditor;
