@@ -185,6 +185,16 @@
     }
 
     /* Filtros */
+    .catalogo {
+      background-color: var(--fundo);
+      background-image:
+        linear-gradient(rgba(248, 250, 249, 0.82), rgba(248, 250, 249, 0.82)),
+        url('/img/jaya2.jpeg');
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+
     .filtros {
       display: flex;
       justify-content: center;
@@ -532,8 +542,7 @@
 
   <section class="hero">
     <div class="hero-slides" aria-hidden="true">
-      <img class="hero-slide ativo" src="/img/jaya.jpeg" alt="" />
-      <img class="hero-slide" src="/img/brotos%20de%20girassol%20imagem%20section%20hero.jpg" alt="" />
+      <img class="hero-slide ativo" src="/img/brotos%20de%20girassol%20imagem%20section%20hero.jpg" alt="" />
       <img class="hero-slide" src="/img/Power%20Bow.jpg" alt="" />
       <img class="hero-slide" src="/img/microverdes.jpeg" alt="" />
     </div>
@@ -544,19 +553,21 @@
     </button>
   </section>
 
-  <div class="filtros">
-    <button class="filtro-btn ativo" data-categoria="todos" onclick="filtrar('todos', this)">Todos</button>
-    <button class="filtro-btn" data-categoria="microverdes" onclick="filtrar('microverdes', this)">Microverdes</button>
-    <button class="filtro-btn" data-categoria="brotos" onclick="filtrar('brotos', this)">Brotos</button>
-    <button class="filtro-btn" data-categoria="pacotes" onclick="filtrar('pacotes', this)">Pacotes</button>
-    <button class="filtro-btn" data-categoria="esporte" onclick="filtrar('esporte', this)">⚡ Linha Esporte</button>
-  </div>
-
-  <main class="container">
-    <div id="lista-produtos" class="grid-produtos">
-      <p>Carregando catálogo fresco...</p>
+  <div class="catalogo">
+    <div class="filtros">
+      <button class="filtro-btn ativo" data-categoria="todos" onclick="filtrar('todos', this)">Todos</button>
+      <button class="filtro-btn" data-categoria="microverdes" onclick="filtrar('microverdes', this)">Microverdes</button>
+      <button class="filtro-btn" data-categoria="brotos" onclick="filtrar('brotos', this)">Brotos</button>
+      <button class="filtro-btn" data-categoria="pacotes" onclick="filtrar('pacotes', this)">Pacotes</button>
+      <button class="filtro-btn" data-categoria="esporte" onclick="filtrar('esporte', this)">⚡ Linha Esporte</button>
     </div>
-  </main>
+
+    <main class="container">
+      <div id="lista-produtos" class="grid-produtos">
+        <p>Carregando catálogo fresco...</p>
+      </div>
+    </main>
+  </div>
 
   <!-- Carrinho Lateral -->
   <aside id="carrinho" class="carrinho-modal">
