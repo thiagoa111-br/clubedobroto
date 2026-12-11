@@ -30,7 +30,11 @@ Aplicação web desenvolvida para gestão e apresentação de microverdes do **C
 5. Informe a URL completa do PostgreSQL em `DATABASE_URL`.
 6. Aguarde o deploy e abra a URL fornecida pelo Render.
 
-O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL` e `JWT_SECRET` diretamente no painel da plataforma.
+O arquivo `.env` não deve ser enviado ao GitHub. Configure `DATABASE_URL`, `JWT_SECRET` e `GOOGLE_MAPS_API_KEY` diretamente no painel da plataforma. Para habilitar sugestões e mapa, ative o faturamento e as APIs **Maps JavaScript API** e **Places API** no Google Cloud, e restrinja a chave aos domínios do site e a essas APIs. A chave é entregue ao navegador para carregar o mapa; não a trate como segredo e não a deixe sem restrições.
+
+Para desenvolvimento local, copie `.env.example` para `.env` e preencha as variáveis. Sem `GOOGLE_MAPS_API_KEY`, o cadastro continua disponível com endereço manual e localização do dispositivo, e a tela informa que o mapa/autocomplete não está habilitado.
+
+O `schema.sql` adiciona as colunas de endereço de entrega de forma compatível com bancos existentes. Execute-o no PostgreSQL antes de publicar a nova versão.
 
 ## Papéis e administração de produtos
 

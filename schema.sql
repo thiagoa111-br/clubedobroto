@@ -11,6 +11,16 @@ CREATE TABLE IF NOT EXISTS clientes (
 ALTER TABLE clientes
   ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'customer';
 
+ALTER TABLE clientes
+  ADD COLUMN IF NOT EXISTS delivery_address TEXT,
+  ADD COLUMN IF NOT EXISTS delivery_number VARCHAR(30),
+  ADD COLUMN IF NOT EXISTS delivery_complement VARCHAR(120),
+  ADD COLUMN IF NOT EXISTS delivery_reference VARCHAR(200),
+  ADD COLUMN IF NOT EXISTS delivery_phone VARCHAR(30),
+  ADD COLUMN IF NOT EXISTS delivery_latitude NUMERIC(10, 7),
+  ADD COLUMN IF NOT EXISTS delivery_longitude NUMERIC(10, 7),
+  ADD COLUMN IF NOT EXISTS delivery_maps_url TEXT;
+
 DO $$
 BEGIN
   IF NOT EXISTS (

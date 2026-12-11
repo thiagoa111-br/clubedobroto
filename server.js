@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const db = require('./src/config/db');
+const authRoutes = require('./src/routes/authRoutes');
 const routes = require('./src/routes/index');
 require('dotenv').config();
 
@@ -12,6 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Rotas principais
+app.use('/', authRoutes);
 app.use('/', routes);
 
 // Rota rápida de diagnóstico do banco

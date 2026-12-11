@@ -4,534 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Club do Broto | Microverdes, Brotos & Nutrição Plant-Based</title>
-  <style>
-    :root {
-      --verde-escuro: #1b4332;
-      --verde-medio: #2d6a4f;
-      --verde-claro: #52b788;
-      --fundo: #f8faf9;
-      --branco: #ffffff;
-      --texto: #1f2937;
-      --cinza: #6b7280;
-      --esporte: #d97706;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--fundo);
-      color: var(--texto);
-      line-height: 1.5;
-    }
-
-    /* Cabeçalho */
-    header {
-      background-color: var(--verde-escuro);
-      color: var(--branco);
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    .logo {
-      display: block;
-      width: 100px;
-      height: 100px;
-      flex: 0 0 auto;
-      object-fit: contain;
-      border-radius: 50%;
-      background-color: var(--branco);
-    }
-
-    .header-acoes {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-header {
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--branco);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background 0.2s;
-    }
-
-    .btn-header:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-participar {
-      background: var(--branco);
-      color: var(--verde-escuro);
-      border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn-participar:hover {
-      background: #e6f4ea;
-      transform: scale(1.03);
-    }
-
-    .btn-carrinho {
-      background-color: var(--verde-claro);
-      color: var(--verde-escuro);
-      border: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 25px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .btn-carrinho:hover {
-      transform: scale(1.05);
-    }
-
-    /* Banner Hero */
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
-      color: var(--branco);
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-    }
-
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1.5s ease-in-out;
-    }
-
-    .hero-slide.ativo {
-      opacity: 1;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(135deg, rgba(17, 47, 34, 0.82), rgba(27, 67, 50, 0.62));
-    }
-
-    .hero > :not(.hero-slides) {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      font-size: 2.3rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 1.5rem;
-      font-size: 1.1rem;
-      opacity: 0.92;
-    }
-
-    .btn-hero-participar {
-      background-color: var(--verde-claro);
-      color: var(--verde-escuro);
-      border: none;
-      padding: 0.85rem 1.8rem;
-      border-radius: 30px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn-hero-participar:hover {
-      background-color: #74c69d;
-      transform: translateY(-2px);
-    }
-
-    /* Filtros */
-    .catalogo {
-      background-color: var(--fundo);
-      background-image:
-        linear-gradient(rgba(248, 250, 249, 0.82), rgba(248, 250, 249, 0.82)),
-        url('/img/jaya2.jpeg');
-      background-position: center;
-      background-size: cover;
-      background-attachment: fixed;
-    }
-
-    .filtros {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 2rem 1rem 1rem;
-    }
-
-    .filtro-btn {
-      background: var(--branco);
-      border: 2px solid var(--verde-medio);
-      color: var(--verde-medio);
-      padding: 0.5rem 1.2rem;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filtro-btn.ativo,
-    .filtro-btn:hover {
-      background: var(--verde-medio);
-      color: var(--branco);
-    }
-
-    .filtro-btn[data-categoria="esporte"] {
-      border-color: var(--esporte);
-      color: var(--esporte);
-    }
-
-    .filtro-btn[data-categoria="esporte"].ativo,
-    .filtro-btn[data-categoria="esporte"]:hover {
-      background: var(--esporte);
-      color: var(--branco);
-    }
-
-    /* Grade de Produtos */
-    .container {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-
-    .grid-produtos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--branco);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      background-color: #e6f4ea;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      background: #e6f4ea;
-      color: var(--verde-escuro);
-      margin-bottom: 0.75rem;
-      width: fit-content;
-    }
-
-    .badge.esporte {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--verde-escuro);
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--cinza);
-      margin-bottom: 1.2rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 1rem;
-    }
-
-    .preco {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--verde-medio);
-    }
-
-    .btn-add {
-      background: var(--verde-escuro);
-      color: var(--branco);
-      border: none;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-add:hover {
-      background: var(--verde-medio);
-    }
-
-    /* Carrinho Lateral */
-    .carrinho-modal {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: 370px;
-      max-width: 92vw;
-      height: 100vh;
-      background: var(--branco);
-      box-shadow: -4px 0 15px rgba(0,0,0,0.15);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: right 0.3s ease;
-      z-index: 200;
-    }
-
-    .carrinho-modal.aberto {
-      right: 0;
-    }
-
-    .carrinho-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 1rem;
-    }
-
-    .fechar-carrinho {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .carrinho-itens {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem 0;
-    }
-
-    .item-carrinho {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .item-carrinho button {
-      background: #fee2e2;
-      color: #dc2626;
-      border: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .carrinho-total {
-      border-top: 2px solid #e5e7eb;
-      padding-top: 1rem;
-    }
-
-    .aviso-login-carrinho {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.85rem;
-      padding: 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.7rem;
-    }
-
-    .btn-finalizar {
-      width: 100%;
-      background: #25d366;
-      color: var(--branco);
-      border: none;
-      padding: 0.85rem;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 0.6rem;
-    }
-
-    /* Modais (Login/Cadastro e Minhas Reservas) */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 300;
-      justify-content: center;
-      align-items: center;
-      padding: 1rem;
-    }
-
-    .overlay.ativo {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--branco);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 1.75rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .tabs-auth {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .tab-auth {
-      flex: 1;
-      padding: 0.6rem;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-auth.ativo {
-      background: var(--verde-escuro);
-      color: var(--branco);
-      border-color: var(--verde-escuro);
-    }
-
-    .campo {
-      margin-bottom: 0.9rem;
-    }
-
-    .campo label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .campo input {
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--verde-escuro);
-      color: var(--branco);
-      border: none;
-      padding: 0.8rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 0.4rem;
-    }
-
-    .erro-msg {
-      color: #dc2626;
-      font-size: 0.88rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .pedido-card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 0.9rem;
-      margin-bottom: 0.8rem;
-      background: #f9fafb;
-    }
-
-    .status-tag {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 12px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-slide {
-        transition: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
 
@@ -548,9 +21,9 @@
     </div>
     <h1>Colhido fresco, direto para sua rotina</h1>
     <p>Microverdes vivos, brotos nutritivos e linha proteica plant-based desenvolvida para alta performance e saúde no dia a dia.</p>
-    <button id="btn-hero-cta" class="btn-hero-participar" onclick="abrirAuth('cadastro')">
+    <a id="btn-hero-cta" class="btn-hero-participar" href="/login.html?modo=cadastro">
       🌱 Venha participar do Club do Broto
-    </button>
+    </a>
   </section>
 
   <div class="catalogo">
@@ -581,52 +54,11 @@
 
     <div class="carrinho-total">
       <div id="aviso-login" class="aviso-login-carrinho"></div>
+      <div id="checkout-endereco" class="checkout-endereco" aria-live="polite"></div>
       <h3>Total: R$ <span id="valor-total">0,00</span></h3>
       <button class="btn-finalizar" onclick="reservarEFinalizar()">Reservar Pedido & WhatsApp</button>
     </div>
   </aside>
-
-  <!-- Modal Login / Cadastro -->
-  <div id="modal-auth" class="overlay">
-    <div class="modal-box">
-      <div class="modal-topo">
-        <h3 id="titulo-auth">Entrar na Conta</h3>
-        <button class="fechar-carrinho" onclick="fecharModal('modal-auth')">&times;</button>
-      </div>
-
-      <div class="tabs-auth">
-        <button id="tab-login" class="tab-auth ativo" onclick="alternarModoAuth('login')">Entrar</button>
-        <button id="tab-cadastro" class="tab-auth" onclick="alternarModoAuth('cadastro')">Venha participar do Club do Broto</button>
-      </div>
-
-      <p id="auth-erro" class="erro-msg"></p>
-
-      <form id="form-auth" onsubmit="enviarAuth(event)">
-        <div id="campos-cadastro" style="display: none;">
-          <div class="campo">
-            <label>Nome completo</label>
-            <input type="text" id="auth-nome" placeholder="Ex: Maria Silva" />
-          </div>
-          <div class="campo">
-            <label>WhatsApp (com DDD)</label>
-            <input type="text" id="auth-whatsapp" placeholder="Ex: 11999999999" />
-          </div>
-        </div>
-
-        <div class="campo">
-          <label>E-mail</label>
-          <input type="email" id="auth-email" required placeholder="seu@email.com" />
-        </div>
-
-        <div class="campo">
-          <label>Senha</label>
-          <input type="password" id="auth-senha" required minlength="4" placeholder="Sua senha" />
-        </div>
-
-        <button type="submit" class="btn-submit" id="btn-auth-submit">Entrar</button>
-      </form>
-    </div>
-  </div>
 
   <!-- Modal Minhas Reservas -->
   <div id="modal-pedidos" class="overlay">
@@ -644,7 +76,6 @@
   <script>
     let todosProdutos = [];
     let carrinho = [];
-    let modoAuth = 'login';
     let tokenAdminVerificado = null;
     let administradorAtual = false;
     let verificandoAcessoAdmin = false;
@@ -737,6 +168,32 @@
       })[caractere]);
     }
 
+    function obterLinkGoogleMaps(cliente) {
+      if (
+        cliente.delivery_latitude === null ||
+        cliente.delivery_latitude === undefined ||
+        cliente.delivery_longitude === null ||
+        cliente.delivery_longitude === undefined
+      ) {
+        return '';
+      }
+
+      const latitude = Number(cliente.delivery_latitude);
+      const longitude = Number(cliente.delivery_longitude);
+      if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+      ) {
+        return '';
+      }
+
+      return `https://www.google.com/maps?q=${latitude},${longitude}`;
+    }
+
     function inserirBotaoAdmin() {
       const area = document.getElementById('area-usuario');
       if (!area || area.querySelector('.btn-admin')) return;
@@ -807,95 +264,63 @@
       const cliente = getCliente();
       const area = document.getElementById('area-usuario');
       const aviso = document.getElementById('aviso-login');
+      const checkoutEndereco = document.getElementById('checkout-endereco');
       const heroCta = document.getElementById('btn-hero-cta');
       const qtd = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
 
       if (cliente) {
         area.innerHTML = `
-          <span style="font-size:0.9rem;">Olá, <strong>${cliente.nome.split(' ')[0]}</strong></span>
+          <span class="saudacao-usuario">Olá, <strong>${escaparHtml(cliente.nome.split(' ')[0])}</strong></span>
           <button class="btn-header" onclick="abrirMeusPedidos()">📦 Minhas Reservas</button>
+          <a class="btn-header" href="/login.html?modo=endereco">Meu endereço</a>
           <button class="btn-header" onclick="sair()">Sair</button>
           <button class="btn-carrinho" onclick="toggleCarrinho()">
             🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
           </button>
         `;
         verificarAcessoAdmin();
-        if (heroCta) heroCta.style.display = 'none';
-        aviso.style.background = '#dcfce7';
-        aviso.style.color = '#166534';
-        aviso.innerHTML = `Reservando como <strong>${cliente.nome}</strong>`;
+        if (heroCta) heroCta.classList.add('hero-cta-oculto');
+        aviso.classList.add('autenticado');
+        aviso.innerHTML = `Reservando como <strong>${escaparHtml(cliente.nome)}</strong>`;
+        if (cliente.delivery_address && cliente.delivery_number) {
+          const endereco = [
+            cliente.delivery_address,
+            cliente.delivery_number,
+            cliente.delivery_complement,
+            cliente.delivery_reference,
+          ].filter(Boolean).map(escaparHtml).join(', ');
+          const linkMapa = obterLinkGoogleMaps(cliente);
+          checkoutEndereco.innerHTML = `
+            <p><strong>Endereço de entrega</strong><br>${endereco}</p>
+            <a href="/login.html?modo=endereco">Editar endereço</a>
+            ${linkMapa ? ` · <a href="${linkMapa}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>` : ''}
+          `;
+        } else {
+          checkoutEndereco.innerHTML = `
+            <p>Adicione seu endereço para concluir a reserva.</p>
+            <a href="/login.html?modo=endereco&next=checkout">Cadastrar endereço</a>
+          `;
+        }
       } else {
         area.innerHTML = `
-          <button class="btn-header" onclick="abrirAuth('login')">Entrar</button>
-          <button class="btn-participar" onclick="abrirAuth('cadastro')">Venha participar do Club do Broto</button>
+          <a class="btn-header" href="/login.html?modo=login">Entrar</a>
+          <a class="btn-participar" href="/login.html?modo=cadastro">Venha participar do Club do Broto</a>
           <button class="btn-carrinho" onclick="toggleCarrinho()">
             🛒 Carrinho (<span id="qtd-carrinho">${qtd}</span>)
           </button>
         `;
-        if (heroCta) heroCta.style.display = 'inline-block';
-        aviso.style.background = '#fef3c7';
-        aviso.style.color = '#92400e';
+        if (heroCta) heroCta.classList.remove('hero-cta-oculto');
+        aviso.classList.remove('autenticado');
         aviso.innerHTML = 'Entre ou clique em "Venha participar do Club do Broto" para vincular sua reserva.';
+        checkoutEndereco.innerHTML = `
+          <p>Entre para ver ou cadastrar seu endereço de entrega.</p>
+          <a href="/login.html?modo=login&next=checkout">Entrar ou criar conta</a>
+        `;
       }
-    }
-
-    function abrirAuth(modo) {
-      alternarModoAuth(modo);
-      document.getElementById('auth-erro').innerText = '';
-      document.getElementById('modal-auth').classList.add('ativo');
     }
 
     function fecharModal(id) {
       document.getElementById(id).classList.remove('ativo');
-    }
-
-    function alternarModoAuth(modo) {
-      modoAuth = modo;
-      document.getElementById('tab-login').classList.toggle('ativo', modo === 'login');
-      document.getElementById('tab-cadastro').classList.toggle('ativo', modo === 'cadastro');
-      document.getElementById('campos-cadastro').style.display = modo === 'cadastro' ? 'block' : 'none';
-      document.getElementById('titulo-auth').innerText = modo === 'login' ? 'Entrar na Conta' : 'Venha participar do Club do Broto';
-      document.getElementById('btn-auth-submit').innerText = modo === 'login' ? 'Entrar' : 'Concluir Inscrição e Continuar';
-      document.getElementById('auth-nome').required = modo === 'cadastro';
-      document.getElementById('auth-whatsapp').required = modo === 'cadastro';
-    }
-
-    async function enviarAuth(e) {
-      e.preventDefault();
-      const erroEl = document.getElementById('auth-erro');
-      erroEl.innerText = '';
-
-      const email = document.getElementById('auth-email').value;
-      const senha = document.getElementById('auth-senha').value;
-      const payload = { email, senha };
-
-      if (modoAuth === 'cadastro') {
-        payload.nome = document.getElementById('auth-nome').value;
-        payload.whatsapp = document.getElementById('auth-whatsapp').value;
-      }
-
-      const url = modoAuth === 'login' ? '/api/clientes/login' : '/api/clientes/cadastro';
-
-      try {
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const dados = await resp.json();
-
-        if (!resp.ok) {
-          erroEl.innerText = dados.erro || 'Não foi possível autenticar.';
-          return;
-        }
-
-        localStorage.setItem('cdb_token', dados.token);
-        localStorage.setItem('cdb_cliente', JSON.stringify(dados.cliente));
-        fecharModal('modal-auth');
-        atualizarInterfaceUsuario();
-      } catch (erro) {
-        erroEl.innerText = 'Erro de conexão com o servidor.';
-      }
     }
 
     async function sair() {
@@ -936,7 +361,7 @@
         }
 
         if (!pedidos.length) {
-          container.innerHTML = '<p style="color:#6b7280;">Você ainda não possui compras reservadas.</p>';
+          container.innerHTML = '<p class="pedido-vazio">Você ainda não possui compras reservadas.</p>';
           return;
         }
 
@@ -947,12 +372,12 @@
 
           return `
             <div class="pedido-card">
-              <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+              <div class="pedido-cabecalho">
                 <strong>Reserva #${p.id}</strong>
                 <span class="status-tag">${escaparHtml(p.status)}</span>
               </div>
-              <p style="font-size:0.9rem; margin-bottom:0.4rem;">${resumo}</p>
-              <small style="color:#6b7280;">Data: ${data} • Total: <strong>R$ ${Number(p.valor_total).toFixed(2).replace('.', ',')}</strong></small>
+              <p class="pedido-resumo">${resumo}</p>
+              <small class="pedido-detalhes">Data: ${data} • Total: <strong>R$ ${Number(p.valor_total).toFixed(2).replace('.', ',')}</strong></small>
             </div>
           `;
         }).join('');
@@ -1052,7 +477,7 @@
       document.getElementById('valor-total').innerText = valorTotal.toFixed(2).replace('.', ',');
 
       if (!carrinho.length) {
-        container.innerHTML = '<p style="color:#6b7280; margin-top:1rem;">Seu carrinho está vazio.</p>';
+        container.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
         return;
       }
 
@@ -1071,6 +496,38 @@
       document.getElementById('carrinho').classList.toggle('aberto');
     }
 
+    function preservarCarrinhoParaCheckout() {
+      try {
+        sessionStorage.setItem('cdb_carrinho_checkout', JSON.stringify(carrinho));
+        return true;
+      } catch (erro) {
+        console.error('Não foi possível preservar o carrinho:', erro);
+        alert('Não foi possível manter seu carrinho para o login. Tente novamente.');
+        return false;
+      }
+    }
+
+    function restaurarCarrinhoPendente() {
+      try {
+        const salvo = sessionStorage.getItem('cdb_carrinho_checkout');
+        if (!salvo) return;
+
+        const itens = JSON.parse(salvo);
+        if (
+          !Array.isArray(itens) ||
+          itens.some(item => !Number.isInteger(item.id) || !Number.isInteger(item.quantidade) || item.quantidade < 1)
+        ) {
+          throw new Error('O carrinho salvo contém itens inválidos.');
+        }
+
+        carrinho = itens;
+        sessionStorage.removeItem('cdb_carrinho_checkout');
+      } catch (erro) {
+        console.error('Não foi possível restaurar o carrinho:', erro);
+        alert('Não foi possível restaurar seu carrinho. Refaça a seleção dos produtos.');
+      }
+    }
+
     async function reservarEFinalizar() {
       if (!carrinho.length) {
         alert('Adicione pelo menos um produto ao carrinho!');
@@ -1081,7 +538,16 @@
       const cliente = getCliente();
 
       if (!token || !cliente) {
-        abrirAuth('cadastro');
+        if (preservarCarrinhoParaCheckout()) {
+          window.location.href = '/login.html?modo=login&next=checkout';
+        }
+        return;
+      }
+
+      if (!cliente.delivery_address || !cliente.delivery_number || !cliente.delivery_phone) {
+        if (preservarCarrinhoParaCheckout()) {
+          window.location.href = '/login.html?modo=endereco&next=checkout';
+        }
         return;
       }
 
@@ -1114,6 +580,13 @@
         const telefoneEmpresa = '5500000000000'; // Troque pelo seu número com 55 + DDD
         let mensagem = `Olá, *Club do Broto*! Fiz a *Reserva #${pedidoCriado.id}* pelo site:\n\n`;
         mensagem += `*Cliente:* ${cliente.nome}\n\n`;
+        const linkMapa = obterLinkGoogleMaps(cliente);
+        mensagem += `*Entrega:* ${cliente.delivery_address}, ${cliente.delivery_number}`;
+        if (cliente.delivery_complement) mensagem += `, ${cliente.delivery_complement}`;
+        if (cliente.delivery_reference) mensagem += `\n*Referência:* ${cliente.delivery_reference}`;
+        if (cliente.delivery_phone) mensagem += `\n*Contato para entrega:* ${cliente.delivery_phone}`;
+        if (linkMapa) mensagem += `\n*Localização:* ${linkMapa}`;
+        mensagem += '\n\n';
 
         carrinho.forEach(item => {
           mensagem += `• ${item.quantidade}x ${item.nome} - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}\n`;
@@ -1132,10 +605,14 @@
       }
     }
 
+    restaurarCarrinhoPendente();
     iniciarCarrosselHero();
     atualizarInterfaceUsuario();
     carregarProdutos();
     atualizarCarrinho();
+    if (new URLSearchParams(window.location.search).get('checkout') === '1') {
+      toggleCarrinho();
+    }
   </script>
 </body>
 </html>

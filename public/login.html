@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <title>Entrar ou participar | Club do Broto</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <script src="/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <aside class="auth-editorial">
+      <img
+        class="auth-editorial-image"
+        src="/img/brotos%20de%20girassol%20imagem%20section%20hero.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="auth-editorial-overlay"></div>
+      <div class="auth-editorial-content">
+        <a class="auth-brand" href="/" aria-label="Voltar para a página inicial do Club do Broto">
+          <img src="/img/logo%20club%20do%20broto.jpeg" alt="Club do Broto - Jaya" />
+          <span>Club do Broto <small>por Jaya</small></span>
+        </a>
+        <div class="auth-welcome">
+          <span class="auth-kicker">FRESCO, LOCAL, DE VERDADE</span>
+          <h1>Um jeito mais leve de cuidar da sua rotina.</h1>
+          <p>Brotos e microverdes colhidos frescos, com entrega recorrente direto para você.</p>
+        </div>
+        <p class="auth-editorial-caption">Cultivado com carinho. Entregue com frescor.</p>
+      </div>
+    </aside>
+
+    <section class="auth-main" aria-labelledby="account-title">
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="auth-kicker">BEM-VINDA(O) AO CLUBE</span>
+          <h2 id="account-title">Que bom ter você por aqui.</h2>
+          <p id="account-description">Entre para continuar sua experiência com o Club do Broto.</p>
+        </div>
+
+        <div class="auth-tabs" id="account-tabs" role="tablist" aria-label="Acesso à conta">
+          <button type="button" class="auth-tab ativo" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form" data-mode="login">Entrar</button>
+          <button type="button" class="auth-tab" id="tab-cadastro" role="tab" aria-selected="false" aria-controls="signup-form" data-mode="cadastro">Criar conta</button>
+        </div>
+
+        <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <div class="auth-field">
+            <label for="login-identifier">E-mail ou WhatsApp</label>
+            <input id="login-identifier" name="identifier" type="text" autocomplete="username" placeholder="voce@email.com ou (11) 99999-9999" required />
+          </div>
+          <div class="auth-field">
+            <label for="login-password">Senha</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required />
+          </div>
+          <button class="auth-submit" id="login-submit" type="submit">Entrar no clube</button>
+          <p class="auth-switch">Ainda não faz parte? <button type="button" data-mode="cadastro">Venha participar do Club do Broto</button></p>
+        </form>
+
+        <form id="signup-form" class="auth-form" autocomplete="on" hidden>
+          <div id="signup-identity">
+            <div class="auth-field">
+              <label for="signup-name">Nome completo</label>
+              <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="150" placeholder="Como podemos chamar você?" required />
+            </div>
+            <div class="auth-field">
+              <label for="signup-email">E-mail</label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="180" placeholder="voce@email.com" required />
+            </div>
+            <div class="auth-field">
+              <label for="signup-whatsapp">Seu WhatsApp</label>
+              <input id="signup-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="(11) 99999-9999" required />
+            </div>
+            <div class="auth-field auth-password-grid">
+              <div>
+                <label for="signup-password">Crie uma senha</label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" required />
+              </div>
+              <div>
+                <label for="signup-password-confirm">Confirme a senha</label>
+                <input id="signup-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="12" placeholder="Digite novamente" required />
+              </div>
+            </div>
+          </div>
+
+          <section class="delivery-section" aria-labelledby="delivery-title">
+            <div class="delivery-heading">
+              <span class="delivery-step">ENTREGA</span>
+              <h3 id="delivery-title">Onde devemos entregar seus brotos?</h3>
+              <p>Marque o endereço e, se possível, o ponto exato de entrega.</p>
+            </div>
+
+            <div class="auth-field">
+              <label for="delivery-address">Endereço</label>
+              <input id="delivery-address" name="deliveryAddress" type="text" autocomplete="street-address" placeholder="Rua, avenida ou local" required />
+            </div>
+
+            <div class="delivery-map-actions">
+              <button class="location-button" id="use-location" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span id="location-button-label">Usar minha localização atual</span>
+              </button>
+              <span id="location-status" class="location-status" role="status" aria-live="polite">Você também pode marcar o ponto diretamente no mapa.</span>
+            </div>
+
+            <div class="map-shell">
+              <div id="delivery-map" class="delivery-map" role="region" aria-label="Mapa interativo de endereço de entrega"></div>
+              <div id="map-fallback" class="map-fallback" hidden>
+                <span class="map-fallback-icon" aria-hidden="true">⌖</span>
+                <strong>Mapa interativo indisponível</strong>
+                <span id="map-fallback-message">Preencha o endereço manualmente ou use sua localização atual.</span>
+              </div>
+            </div>
+
+            <div class="delivery-fields-grid">
+              <div class="auth-field">
+                <label for="delivery-number">Número</label>
+                <input id="delivery-number" name="deliveryNumber" type="text" autocomplete="off" maxlength="30" placeholder="Nº" required />
+              </div>
+              <div class="auth-field">
+                <label for="delivery-complement">Complemento / apto</label>
+                <input id="delivery-complement" name="deliveryComplement" type="text" maxlength="120" placeholder="Bloco, apartamento..." />
+              </div>
+              <div class="auth-field delivery-wide">
+                <label for="delivery-reference">Ponto de referência</label>
+                <input id="delivery-reference" name="deliveryReference" type="text" maxlength="200" placeholder="Ex.: portão verde, ao lado da praça" />
+              </div>
+              <div class="auth-field delivery-wide">
+                <label for="delivery-phone">Telefone / WhatsApp para o entregador</label>
+                <input id="delivery-phone" name="deliveryPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="(11) 99999-9999" required />
+              </div>
+            </div>
+            <input id="delivery-latitude" name="latitude" type="hidden" />
+            <input id="delivery-longitude" name="longitude" type="hidden" />
+          </section>
+
+          <button class="auth-submit" id="signup-submit" type="submit">Criar minha conta</button>
+          <p class="auth-switch" id="signup-switch">Já faz parte? <button type="button" data-mode="login">Entrar</button></p>
+        </form>
+
+        <footer class="auth-footer">
+          <a href="/">← Voltar para a loja</a>
+          <span>Feito com carinho, do broto à sua mesa.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
